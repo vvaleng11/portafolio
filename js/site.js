@@ -1,0 +1,184 @@
+/* Shared behaviour for every page: menu, language, project grids, reels, lightbox, cursor.
+   Each page sets <body data-page="home|b|s|w|m"> and only includes the containers it needs. */
+{
+const page=document.body.dataset.page||'home';
+const home=page==='home';
+const at_=h=>home?h:'index.html'+h;
+const ES={
+ nb:'Branding',ns:'Redes sociales',nw:'Web',nm:'Motion',n4:'Sobre mí',n5:'Hablemos',
+ h0:'diseñadora gráfica',h1:'una idea aparece,',h2:'toma forma,',h3:'evoluciona',h4:'y se convierte en marca.',h5:'Marca · Redes · Web · Motion — Trabajo para todo el mundo',
+ ab:'Soy Valentina, diseñadora gráfica con <b>más de 3 años</b> ayudando a marcas a verse coherentes en todos lados, del logo al feed de Instagram y al sitio web. Primero escucho, pregunto lo necesario y entrego <b>archivos listos para usar</b>, casi siempre antes de la fecha.',
+ sv:'Servicios',svs:'Desde un primer logo hasta una campaña completa, todo listo para usar.',
+ fp:'Proyectos destacados',fps:'Una selección de lo mejor de cada categoría.',
+ ex:'Explora mi trabajo',exs:'Cada categoría tiene su propia página con todos los proyectos.',
+ vd:'Videos',vds:'Reels, intros y piezas animadas que le dan vida a las marcas.',vall:'Ver todos los videos',
+ tt:'Lo que dicen',c1:'¿Tienes una idea?',c2:'hagámosla realidad',c3:'Hablemos',
+ loc:'Diseñadora gráfica · Trabajo remoto para todo el mundo',f1:'Escríbeme',fn:'Email, WhatsApp, Behance y LinkedIn son temporales hasta que compartas tus enlaces. © 2026 Valentina Vélez',
+ home:'← Inicio',oc:'Otras categorías',
+ bs:'identidad de marca',bd:'Logos, paletas, tipografía y manuales para marcas que se reconocen en todas partes.',
+ ss:'contenido que frena el scroll',sd:'Posts, carruseles e historias para marcas en Estados Unidos y Latinoamérica.',tp:'Publicaciones',ts:'Historias',
+ ws:'sitios que convierten',wd:'Sitios web claros y pensados para el celular, del diseño al desarrollo.',
+ ms:'marcas en movimiento',md:'Reels, intros, audiogramas y motion graphics para redes y eventos.',mg:'Motion graphics'
+};
+const LANGS=[['l-en','EN'],['l-es','ES']];
+
+/* ---------- shared chrome: cursor, menu, contact, footer, lightbox ---------- */
+document.body.insertAdjacentHTML('afterbegin',`<div class="cur" id="cur" data-t="View"></div>
+<nav id="nav">
+  <a class="logo" href="index.html"><b>Valentina</b><small>GRAPHIC DESIGNER</small></a>
+  <ul class="mono" id="menu">
+    ${C.map(c=>`<li><a href="${c.href}" data-k="n${c.k}"${page===c.k?' aria-current="page"':''}>${c.en}</a></li>`).join('')}
+    <li><a href="${at_('#about')}" data-k="n4">About</a></li>
+    <li class="mob"><a href="#contact" data-k="n5">Let's talk</a></li>
+  </ul>
+  <div class="lang" role="group" aria-label="Language">${LANGS.map(([id,t])=>`<button id="${id}" aria-pressed="false">${t}</button>`).join('')}</div>
+  <a class="pill mono talk" href="#contact" data-k="n5" data-c="Hi!">Let's talk</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+</nav>`);
+document.body.insertAdjacentHTML('beforeend',`<section class="band cta center" id="contact">
+  <h2 data-k="c1">Have an idea?</h2>
+  <span class="script" data-k="c2">let's make it happen</span>
+  <a class="pill mono big" href="mailto:hello@example.com" data-k="c3" data-c="✉">Let's talk</a>
+</section>
+<footer>
+  <div class="foot">
+    <div><div class="logo"><b>Valentina Vélez</b></div><div class="note" data-k="loc">Graphic designer · Working remotely worldwide</div></div>
+    <ul class="mono">
+      <li><a href="#contact" data-k="f1">Write to me</a></li>
+      <li><a href="#contact">WhatsApp</a></li>
+      <li><a href="https://www.instagram.com/valentinavelezg/">Instagram</a></li>
+      <li><a href="#contact">Behance</a></li>
+      <li><a href="#contact">LinkedIn</a></li>
+    </ul>
+  </div>
+  <p class="note" data-k="fn">Email, WhatsApp, Behance and LinkedIn are placeholders until you share your links. © 2026 Valentina Vélez</p>
+</footer>
+<dialog id="dlg" aria-label="Project"><button class="x" aria-label="Close">✕</button><div class="lb"></div></dialog>`);
+
+const $=id=>document.getElementById(id);
+const nav=$('nav'),burger=nav.querySelector('.burger');
+const menu=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>menu(!nav.classList.contains('open'));
+nav.querySelector('ul').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+let es=false;
+const EN={};document.querySelectorAll('[data-k]').forEach(e=>EN[e.dataset.k]=e.innerHTML);
+const ix=(k,i)=>P.findIndex(p=>p.k===k&&p.i===i);
+const by=k=>P.map((p,i)=>[p,i]).filter(([p])=>p.k===k).map(([,i])=>i);
+const cat=k=>C.find(c=>c.k===k);
+const G={};/* groups of project indices; the lightbox steps through one group */
+const img=(p,pre,lazy=true)=>`<img src="img/c/${pre||p.k}-${p.i}.jpg" alt="${p.t}"${lazy?' loading="lazy"':''} draggable="false">`;
+
+/* ---------- belts (home) ---------- */
+const W=[1.45,.85,1.25,.9,1.35,.8,1.1];
+const dup=d=>d?' tabindex="-1" aria-hidden="true"':'';
+const label=p=>`<span><b>${p.t}</b> — ${es?p.ce:p.c}</span><i>↗</i>`;
+const belt=(id,g,idx,o)=>{const el=$(id);if(!el)return;G[g]=idx;
+ el.innerHTML=[0,1].map(d=>idx.map((i,n)=>`<button class="card" data-i="${i}" data-g="${g}" style="width:calc(clamp(260px,30vw,420px)*${W[(n+o)%7]})"${dup(d)}>${img(P[i])}${label(P[i])}</button>`).join('')).join('')};
+
+/* ---------- grids (category pages) ---------- */
+const grid=(id,g,idx,pre)=>{const el=$(id);if(!el)return;G[g]=idx;
+ el.innerHTML=idx.map(i=>{const p=P[i];return`<button class="tile" data-i="${i}" data-g="${g}"><span class="im">${img(p,pre)}</span><span class="cap"><b>${p.t}</b><small>${p.h||(es?p.ce:p.c)}</small></span></button>`}).join('')};
+
+/* ---------- category tiles ---------- */
+const nOf=k=>k==='m'?V.length+by('m').length:by(k).length;
+const cats=()=>{const el=$('cats');if(!el)return;
+ el.innerHTML=C.filter(c=>c.k!==page).map(c=>`<a class="cat" href="${c.href}" data-c="${es?'Ver':'Open'}"><img src="${c.cover}" alt="" loading="lazy"><em class="n mono">${nOf(c.k)}</em><i>↗</i><div><h3>${es?c.es:c.en}</h3><p>${es?c.des:c.den}</p></div></a>`).join('')};
+const count=()=>{const el=$('count');if(!el)return;const n=by(page).length;
+ el.textContent=page==='m'?(es?`${V.length} videos · ${n} piezas de motion graphics`:`${V.length} videos · ${n} motion graphics pieces`)
+  :page==='s'?(es?`${n} marcas`:`${n} brands`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyectos`:`${n} projects`)};
+
+/* ---------- services + testimonials (home) ---------- */
+const drawS=()=>{const sg=$('sgrid');if(sg)sg.innerHTML=S.map(s=>`<div class="s"><div><h3>${es?s[1]:s[0]}</h3><p>${es?s[3]:s[2]}</p></div><div class="tools">${s[4].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')};
+const rail=$('rail');
+if(rail){
+ rail.innerHTML=T.map(t=>`<figure class="q"><div class="stars">★★★★★</div><p>“${t[0]}”</p><cite class="mono">${t[1]}</cite></figure>`).join('');
+ const step=d=>rail.scrollBy({left:d*(rail.querySelector('.q').offsetWidth+18),behavior:'smooth'});
+ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+}
+
+/* ---------- tabs (social media page) ---------- */
+if($('t-posts')){
+ const tab=k=>{['posts','stories'].forEach(x=>{$('t-'+x).setAttribute('aria-pressed',x===k);$('w-'+x).classList.toggle('hidden',x!==k)})};
+ $('t-posts').onclick=()=>tab('posts');$('t-stories').onclick=()=>tab('stories');
+}
+
+/* ---------- lightbox ---------- */
+const dlg=$('dlg');let at=0,grp='';
+const show=(i,g)=>{grp=g||grp;const list=G[grp]||P.map((_,j)=>j);const pos=((list.indexOf(i)%list.length)+list.length)%list.length;at=list[pos];const p=P[at];
+ dlg.classList.remove('vd');const lb=dlg.querySelector('.lb');lb.className='lb';
+ const c=cat(p.k),go=c&&c.k!==page?`<a class="go mono" href="${c.href}">${es?'Ver todo '+c.es:'See all '+c.en} →</a>`:'';
+ lb.innerHTML=`<img src="img/full/${p.k}-${p.i}.jpg" alt="${p.t}"><div><span class="mono note">${es?p.ce:p.c}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${go}<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
+ const step=d=>show(list[(pos+d+list.length)%list.length]);
+ dlg.querySelector('#lp').onclick=()=>step(-1);dlg.querySelector('#ln').onclick=()=>step(1);
+ if(!dlg.open)dlg.showModal()};
+document.addEventListener('click',e=>{const c=e.target.closest('.card,.tile');if(c&&c.dataset.i)show(+c.dataset.i,c.dataset.g)});
+dlg.querySelector('.x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;const b=dlg.querySelector(e.key==='ArrowRight'?'#ln':e.key==='ArrowLeft'?'#lp':null);if(b)b.click()});
+dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}});
+
+/* ---------- reels (home: a few, motion page: all with client filter) ---------- */
+const reels=$('reels'),chips=$('vchips');let vf='';
+const VL=home?['witshow','smday','dinner-club','ibc-dontwait'].map(v=>V.findIndex(x=>x.v===v)):V.map((_,i)=>i);
+const drawV=()=>{if(!reels)return;
+ reels.innerHTML=VL.map(i=>{const x=V[i];return`<button class="reel${vf&&x.t!==vf?' hide':''}" data-v="${i}" data-c="Play" aria-label="${x.t}, ${es?x.ce:x.c}"><video src="videos/${x.v}.mp4#t=0.1" poster="img/v/${x.v}.jpg" muted loop playsinline preload="none"></video><b class="play">▶</b><em class="len">${x.l}</em><span><b>${x.t}</b><small>${es?x.ce:x.c}</small></span></button>`}).join('');
+ if(chips){const clients=[...new Set(V.map(x=>x.t))].filter(t=>V.filter(x=>x.t===t).length>1);
+  chips.innerHTML=['',...clients].map(t=>`<button data-f="${t}" aria-pressed="${t===vf}">${t||(es?'Todos':'All')}</button>`).join('')}
+};
+if(reels){
+ if(chips)chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vf=b.dataset.f;drawV();reels.scrollTo({left:0})});
+ const vstep=d=>reels.scrollBy({left:d*(reels.querySelector('.reel:not(.hide)').offsetWidth+16)*2,behavior:'smooth'});
+ $('vprev').onclick=()=>vstep(-1);$('vnext').onclick=()=>vstep(1);
+ reels.addEventListener('keydown',e=>{if(e.key==='ArrowRight')vstep(1);if(e.key==='ArrowLeft')vstep(-1)});
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  reels.addEventListener('pointerover',e=>{const r=e.target.closest('.reel');if(r&&!r.contains(e.relatedTarget))r.querySelector('video').play().catch(()=>{})});
+  reels.addEventListener('pointerout',e=>{const r=e.target.closest('.reel');if(r&&!r.contains(e.relatedTarget))r.querySelector('video').pause()});
+ }
+ const showV=i=>{const list=VL.filter(j=>!vf||V[j].t===vf);const x=V[list.includes(i)?i:list[0]];
+  reels.querySelectorAll('video').forEach(v=>v.pause());
+  const lb=dlg.querySelector('.lb');lb.className='lb v';
+  lb.innerHTML=`<video src="videos/${x.v}.mp4" poster="img/v/${x.v}.jpg" controls autoplay playsinline aria-label="${x.t}"></video>`;
+  dlg.classList.add('vd');if(!dlg.open)dlg.showModal()};
+ reels.addEventListener('click',e=>{const r=e.target.closest('.reel');if(r)showV(+r.dataset.v)});
+}
+
+/* ---------- draw everything for the current page ---------- */
+const FEAT=[['b','epicurean'],['w','artico'],['s','fimm'],['b','symposium'],['m','letras'],['s','lisabeth'],['w','cafestival'],['b','latidos'],['s','honestly']].map(([k,i])=>ix(k,i));
+const draw=()=>{
+ belt('b1','f',FEAT,0);
+ grid('gb','b',by('b'));
+ grid('gw','w',by('w'));
+ grid('gp','s',by('s'));
+ grid('gs','st',by('s'),'p');
+ grid('gm','m',by('m'));
+ cats();count();drawS();drawV();
+};
+const h1=$('h1');
+const split=()=>{if(h1)h1.innerHTML=[...'Valentina Vélez'].map(c=>c===' '?' ':`<span>${c}</span>`).join('')};
+
+/* ---------- language (remembered across pages) ---------- */
+const setLang=v=>{es=v;document.documentElement.lang=v?'es':'en';
+ $('l-en').setAttribute('aria-pressed',!v);$('l-es').setAttribute('aria-pressed',v);
+ document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;e.innerHTML=v&&ES[k]?ES[k]:EN[k]});
+ const t=document.body.dataset[v?'tes':'ten'];if(t)document.title=t;
+ draw();split();try{localStorage.setItem('vv-lang',v?'es':'en')}catch(_){}};
+$('l-en').onclick=()=>setLang(false);
+$('l-es').onclick=()=>setLang(true);
+let saved='en';try{saved=localStorage.getItem('vv-lang')||'en'}catch(_){}
+setLang(saved==='es');
+
+/* ---------- cursor + glow ---------- */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const cur=$('cur'),blob=$('blob');
+if(fine&&!still){
+ let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(blob)blob.style.transform=`translate(${(mx-innerWidth/2)*.5}px,${(my-innerHeight/2)*.5}px)`});
+ const run=()=>{cx+=(mx-cx)*.25;cy+=(my-cy)*.25;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(run)};run();
+ document.addEventListener('pointerover',e=>{const t=e.target.closest('.card,.tile,[data-c]');if(!t){cur.classList.remove('big');return}
+  cur.dataset.t=t.dataset.c||(es?'Ver':'View');cur.classList.add('big')});
+}
+}

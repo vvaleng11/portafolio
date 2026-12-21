@@ -1,0 +1,73 @@
+/* Portfolio content: projects (P), videos (V), services (S), testimonials (T), categories (C) */
+const P=[
+ /* brand */
+ {k:'b',i:'epicurean',t:'Epicurean',c:'Brand identity',ce:'Identidad de marca',d:'Identity and brand resources for a gastronomy and real estate project. 2025.',de:'Identidad y recursos de marca para un proyecto gastronómico e inmobiliario. 2025.',h:'@epicurean'},
+ {k:'b',i:'camp',t:'Campamento de Diseño',c:'Brand identity',ce:'Identidad de marca',d:'Identity for a graphic design camp. 2025.',de:'Identidad para un campamento de diseño gráfico. 2025.',h:'@disenouniremington'},
+ {k:'b',i:'symposium',t:'Voces & Territorio',c:'Brand identity',ce:'Identidad de marca',d:'Identity for the 5th Divergent Design Symposium. 2025.',de:'Identidad para el 5.º Simposio de Diseño Divergente. 2025.',h:'@disenouniremington'},
+ {k:'b',i:'visualmente',t:'Visualmente',c:'Brand identity',ce:'Identidad de marca',d:'Identity for a graphic design magazine. 2025.',de:'Identidad para una revista de diseño gráfico. 2025.',h:'@visualmente'},
+ {k:'b',i:'latidos',t:'Latidos de Familia',c:'Brand identity',ce:'Identidad de marca',d:'Identity for an interactive web family album. 2025.',de:'Identidad para un álbum familiar web interactivo. 2025.',h:'@latidosdefamilia'},
+ {k:'b',i:'epo',t:'EPO Héroes',c:'Brand identity',ce:'Identidad de marca',d:'Identity for children’s board games. 2025.',de:'Identidad para juegos de mesa infantiles. 2025.',h:'@epoherorescolombianos'},
+ {k:'b',i:'harmony',t:'Harmony Dent',c:'Brand identity',ce:'Identidad de marca',d:'Identity for a dental practice. 2025.',de:'Identidad para un consultorio odontológico. 2025.',h:'@harmonydent'},
+ {k:'b',i:'fernanda',t:'Dra. Fernanda Roca',c:'Brand identity',ce:'Identidad de marca',d:'Identity for aesthetic medicine. 2024.',de:'Identidad para medicina estética. 2024.',h:'@dra.fernandaroca'},
+ {k:'b',i:'astrea',t:'Astrea',c:'Brand identity',ce:'Identidad de marca',d:'Identity for a traditional Colombian soap brand. 2025.',de:'Identidad para una marca tradicional colombiana de jabones. 2025.',h:'@astrea'},
+ /* web */
+ {k:'w',i:'artico',t:'Ártico Arquitectura',c:'Web design',ce:'Diseño web',d:'Website design and development for an architecture studio.',de:'Diseño y desarrollo web para un estudio de arquitectura.',h:'artico.com.co'},
+ {k:'w',i:'edutech',t:'Edutech',c:'Web design',ce:'Diseño web',d:'Website design and development for an online course platform.',de:'Diseño y desarrollo web para una plataforma de cursos.',h:'@edutechdigital'},
+ {k:'w',i:'udea',t:'Universidad de Antioquia',c:'Web design',ce:'Diseño web',d:'Website design and development for an animal laboratory.',de:'Diseño y desarrollo web para un laboratorio animal.',h:'@udea'},
+ {k:'w',i:'natalia',t:'Natalia Jaramillo',c:'Web design',ce:'Diseño web',d:'Website design and development for a body contouring medical practice.',de:'Diseño y desarrollo web para medicina de otomodelación.',h:'dranataliajaramillo.com'},
+ {k:'w',i:'cafestival',t:'Cafestival',c:'Web design',ce:'Diseño web',d:'Website design and development for a Colombian coffee festival.',de:'Diseño y desarrollo web para un festival de café colombiano.',h:'@cafestival_'},
+ {k:'w',i:'birds',t:'Colombian Birds',c:'Web design',ce:'Diseño web',d:'Website design and development for a coffee event.',de:'Diseño y desarrollo web para un evento de café.',h:'@colombianbirds'},
+ {k:'w',i:'latidos',t:'Latidos de Familia',c:'Web design',ce:'Diseño web',d:'Website design and development for an interactive family album.',de:'Diseño y desarrollo web para un álbum familiar interactivo.',h:'@latidosdefamilia'},
+ /* motion */
+ {k:'m',i:'letras',t:'Letras sin Hogar',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a live writing project.',de:'Motion graphics para un proyecto de escritura en vivo.',h:'@letrasinhogar'},
+ {k:'m',i:'congreso',t:'Congreso de Comunicación',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a communication conference.',de:'Motion graphics para un congreso de comunicación.',h:'@congresodec_'},
+ {k:'m',i:'disenounir',t:'Voces & Territorio',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a graphic design fair.',de:'Motion graphics para una feria de diseño gráfico.',h:'@disenounir'},
+ {k:'m',i:'alcaldia',t:'Alcaldía de Segovia',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a municipal mayor’s office.',de:'Motion graphics para una alcaldía municipal.',h:'@lalcaldiasegovia'},
+ /* social */
+ {k:'s',i:'fimm',t:'FIMM Agency',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a digital marketing agency.',de:'Posts y reels para una agencia de marketing digital.',h:'@fimmagency'},
+ {k:'s',i:'lisabeth',t:'LisaBeth Thomas',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a female leader and keynote speaker.',de:'Posts y reels para una líder y conferencista.',h:'@lisabeththomas'},
+ {k:'s',i:'honestly',t:'Honestly Texas Rice',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a rice brand in Texas.',de:'Posts y reels para una marca de arroz en Texas.',h:'@honestlytexasrice'},
+ {k:'s',i:'cafestival',t:'Cafestival',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a coffee festival.',de:'Posts e historias para un festival de café.',h:'@cafestival'},
+ {k:'s',i:'epicurean',t:'Epicurean',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a gastronomy and real estate project.',de:'Posts e historias para un proyecto gastronómico e inmobiliario.',h:'@epicurean'},
+ {k:'s',i:'drpanta',t:'Dr. Panta',c:'Social media',ce:'Redes sociales',d:'Posts for a doctor’s digital marketing event.',de:'Posts para el evento de marketing digital de una doctora.',h:'@doctorpanta'},
+ {k:'s',i:'abwa',t:'ABWA',c:'Social media',ce:'Redes sociales',d:'Posts and reels for the American Business Women’s Association.',de:'Posts y reels para la American Business Women’s Association.',h:'@americanbusinesswomensassn'},
+ {k:'s',i:'emailand',t:'Emailand',c:'Social media',ce:'Redes sociales',d:'Instagram and LinkedIn content for an email marketing studio.',de:'Contenido de Instagram y LinkedIn para un estudio de email marketing.',h:'@emailand'},
+ {k:'s',i:'wok',t:'123 Wok',c:'Social media',ce:'Redes sociales',d:'Posts and stories for an Asian cuisine restaurant.',de:'Posts e historias para un restaurante de cocina asiática.',h:'@123wok'},
+ {k:'s',i:'construnetwork',t:'Construnetwork',c:'Social media',ce:'Redes sociales',d:'Posts and stories for annual golf events in the Dominican Republic.',de:'Posts e historias para eventos de golf en República Dominicana.',h:'@construnetwork'},
+ {k:'s',i:'frunch',t:'Frunch',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a healthy snacks brand.',de:'Posts e historias para una marca de snacks saludables.',h:'@frunchfoods'},
+ {k:'s',i:'appsedation',t:'AAP Sedation',c:'Social media',ce:'Redes sociales',d:'Posts for a team of anesthesia specialists.',de:'Posts para un equipo de especialistas en anestesia.',h:'@appsedation'},
+ {k:'s',i:'aireserv',t:'Aire Serv',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a residential and commercial HVAC company.',de:'Posts y reels para una empresa de climatización.',h:'@aireserv'},
+ {k:'s',i:'raleigh',t:'Diocese of Raleigh',c:'Social media',ce:'Redes sociales',d:'Seasonal posts for a Catholic diocese.',de:'Posts de temporada para una diócesis católica.',h:'dorcontent.com'}
+];
+const ix=(k,i)=>P.findIndex(p=>p.k===k&&p.i===i);
+const V=[
+ {v:'witshow',t:'The Wit Show',c:'Animated riddle video',ce:'Video animado de acertijos',d:'Animation and editing for a Spanish-language riddle video.',de:'Animación y edición para un video de acertijos en español.',h:'@thewitshow',l:'1:39'},
+ {v:'smday',t:'Social Media Day Houston',c:'Event promo reel',ce:'Reel promocional de evento',d:'Promo reel announcing the return of a social media event.',de:'Reel promocional para anunciar el regreso de un evento de redes sociales.',h:'@smdayhou',l:'0:27'},
+ {v:'dinner-club',t:'Dinner Twine',c:'Brand story reel',ce:'Reel de marca',d:'Storytelling reel for a dinner club community.',de:'Reel narrativo para una comunidad de clubes de cena.',h:'@dinnertwine',l:'0:20'},
+ {v:'fimm',t:'FIMM Agency',c:'Social reel',ce:'Reel para redes',d:'Humorous reel for a digital marketing agency.',de:'Reel con humor para una agencia de marketing digital.',h:'@fimmagency',l:'0:06'},
+ {v:'ibc-podcast',t:'IBC Network',c:'Podcast audiogram',ce:'Audiograma de podcast',d:'Podcast audiogram for a breast cancer foundation.',de:'Audiograma de podcast para una fundación contra el cáncer de mama.',h:'@talkibc',l:'0:22'},
+ {v:'dinner-hosting',t:'Dinner Twine',c:'Brand story reel',ce:'Reel de marca',d:'Reel about the joy of hosting for a dinner club community.',de:'Reel sobre la alegría de ser anfitrión para una comunidad de clubes de cena.',h:'@dinnertwine',l:'0:21'},
+ {v:'trialreel',t:'Personal brand',c:'Trial reel',ce:'Reel de prueba',d:'Short trial reel with text overlay for a personal brand.',de:'Reel de prueba corto con texto para una marca personal.',h:'',l:'0:07'},
+ {v:'ibc-dontwait',t:'IBC Network',c:'Animated awareness reel',ce:'Reel animado de concientización',d:'Animated typography reel for a breast cancer foundation.',de:'Reel con tipografía animada para una fundación contra el cáncer de mama.',h:'@talkibc',l:'0:38'},
+ {v:'dinner-friendship',t:'Dinner Twine',c:'Brand story reel',ce:'Reel de marca',d:'Short reel introducing a dinner club community.',de:'Reel corto que presenta una comunidad de clubes de cena.',h:'@dinnertwine',l:'0:13'},
+ {v:'ibc-commitment',t:'IBC Network',c:'Testimonial reel',ce:'Reel testimonial',d:'Edited testimonial with animated captions for a breast cancer foundation.',de:'Testimonio editado con subtítulos animados para una fundación contra el cáncer de mama.',h:'@talkibc',l:'0:07'}
+];
+const S=[
+ ['Brand identity','Identidad de marca','Logos, palettes, type and guidelines that make a brand recognizable.','Logos, paletas, tipografía y manual para que tu marca se reconozca.',['Illustrator','Photoshop']],
+ ['Social media','Redes sociales','Posts, carousels, stories and reels that stop the scroll.','Posts, carruseles, historias y reels que frenan el scroll.',['Canva','Illustrator','Photoshop']],
+ ['Web design','Diseño web','Clear, mobile-first websites and clickable prototypes.','Sitios web claros, pensados para el celular, y prototipos.',['WordPress','Figma','XD']],
+ ['Motion media','Motion media','Animated intros, logo reveals and illustrated videos.','Intros animadas, animación de logos y videos ilustrados.',['After Effects','Illustrator']],
+ ['Editorial & print','Editorial e impresos','Brochures, catalogs and ads ready for print.','Brochures, catálogos y piezas listas para imprimir.',['InDesign','Illustrator','Photoshop']]
+];
+const T=[
+ ['She is very professional, takes the time to ask, to listen, and to do a great job! I can not be happier with the final result! 100% recommended.','Animation intro creator for YouTube'],
+ ['I had the opportunity to work with Valentina and I can affirm that she is an exceptional professional. The quality of her work exceeded our expectations and the project was delivered well ahead of the agreed deadline. I recommend her services with complete confidence.','Portfolio for architectural design'],
+ ['It was a pleasure working with Valentina, her job exceeded expectations!!! I’ll definitely hire her again! 100% recommended.','Graphic designer, growing beauty brand'],
+ ['It has been absolutely amazing working with Valentina! She is incredibly talented, consistently producing outstanding graphic design work. Her creativity with social media imagery always impresses me. She communicates clearly, delivers fast revisions, and is extremely reliable and professional.','Canva graphic designer']
+];
+const C=[
+ {k:'b',href:'branding.html',en:'Branding',es:'Branding',cover:'img/c/b-epicurean.jpg',den:'Logos, palettes and brand systems',des:'Logos, paletas y sistemas de marca'},
+ {k:'s',href:'social-media.html',en:'Social media',es:'Redes sociales',cover:'img/c/s-fimm.jpg',den:'Posts, carousels and stories',des:'Posts, carruseles e historias'},
+ {k:'w',href:'web.html',en:'Web',es:'Web',cover:'img/c/w-artico.jpg',den:'Websites and landing pages',des:'Sitios web y landing pages'},
+ {k:'m',href:'motion.html',en:'Motion',es:'Motion',cover:'img/v/smday.jpg',den:'Reels, intros and animation',des:'Reels, intros y animación'}
+];
