@@ -102,6 +102,32 @@ nav ul a:hover::after{scale:1}
 .vid:hover .play{scale:1.15}
 .hidden{display:none}
 
+/* reels (playable videos) */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px auto 0;padding-inline:16px}
+.chips button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid #ffffff33;background:transparent;color:var(--ink);font:700 11px "Space Mono",monospace;text-transform:uppercase;cursor:pointer;transition:.25s}
+.chips button:hover{border-color:var(--pink)}
+.chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#2a1d26}
+.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:8px max(5vw,16px) 18px;margin-top:32px;scrollbar-width:none;text-align:start}
+.reels::-webkit-scrollbar{display:none}
+.reel{position:relative;flex:none;height:clamp(400px,40vw,560px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;border:0;padding:0;color:#fff;font:inherit;text-align:start;cursor:pointer;scroll-snap-align:start;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,#000d);pointer-events:none}
+.reel span{position:absolute;left:16px;right:70px;bottom:16px;z-index:1;line-height:1.25;font-size:15px}
+.reel span b{display:block;font-size:clamp(17px,1.6vw,21px)}
+.reel span small{color:#ffffffcc;font-size:13px}
+.reel .play{position:absolute;bottom:16px;right:14px;width:46px;height:46px;border-radius:50%;background:#ffffffd9;color:#2a1d26;display:grid;place-items:center;font-size:15px;z-index:2;transition:scale .3s,background .3s}
+.reel .len{position:absolute;top:22px;left:16px;z-index:2;font:700 11px "Space Mono",monospace;background:#0008;padding:3px 9px;border-radius:999px}
+.reel:hover{transform:translateY(-8px)}
+.reel:hover .play{scale:1.12;background:var(--pink)}
+.reel.hide{display:none}
+.vr{margin-top:6px}
+.vr button{border-color:var(--ink);color:var(--ink)}
+.vr button:hover{background:var(--pink);border-color:var(--pink);color:#2a1d26}
+.mg{margin-top:clamp(56px,7vw,96px);font-size:12px;color:var(--soft);padding-inline:16px}
+.lb.v{grid-template-columns:auto minmax(0,1fr)}
+.lb.v video{display:block;height:min(82vh,760px);aspect-ratio:9/16;max-width:100%;background:#000;border-radius:26px 0 0 26px}
+@media(max-width:700px){.lb.v{grid-template-columns:1fr}.lb.v video{height:auto;width:100%;max-height:70vh;border-radius:26px 26px 0 0}}
+
 /* testimonials */
 .tw{background:var(--pink);color:#2a1d26}
 .tw .h2{color:#2a1d26}
@@ -137,7 +163,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
 .lb div{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px}
 .lb h3{font-size:clamp(28px,3vw,40px);color:var(--pink)}
 .lb p{margin:0;color:var(--soft)}
-.lb .nav{display:flex;gap:10px;margin-top:auto}
+.lb .nav{display:flex;flex-direction:row;padding:0;gap:10px;margin-top:auto}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--pink);color:#2a1d26;font-size:18px;cursor:pointer;z-index:2}
 @media(max-width:700px){.lb{grid-template-columns:1fr}.lb img{max-height:50vh}}
 
@@ -205,8 +231,11 @@ dialog[open]{animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
 <section class="center" id="videos" style="padding:clamp(64px,9vw,130px) 0 clamp(40px,5vw,70px)">
   <h2 class="h2" style="padding-inline:16px" data-k="vd">Videos</h2>
   <p class="sub" style="padding-inline:16px" data-k="vds">Reels, intros and animated pieces that bring brands to life.</p>
-  <div class="belt-wrap" style="margin-top:36px"><div class="belt" id="bv" style="--d:55s"></div></div>
-  <p class="note" style="margin-top:14px;padding-inline:16px" data-k="vn">Stills from each project. The videos themselves can be added here as playable reels.</p>
+  <div class="chips" id="vchips" role="group" aria-label="Client"></div>
+  <div class="reels" id="reels" tabindex="0" aria-label="Videos"></div>
+  <div class="arrows vr"><button id="vprev" aria-label="Previous">←</button><button id="vnext" aria-label="Next">→</button></div>
+  <h3 class="mg mono" data-k="mg">Motion graphics</h3>
+  <div class="belt-wrap" style="margin-top:20px"><div class="belt" id="bv" style="--d:45s"></div></div>
 </section>
 
 <section class="band tw center" id="kind-words">
@@ -265,11 +294,6 @@ const P=[
  {k:'m',i:'congreso',t:'Congreso de Comunicación',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a communication conference.',de:'Motion graphics para un congreso de comunicación.',h:'@congresodec_'},
  {k:'m',i:'disenounir',t:'Voces & Territorio',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a graphic design fair.',de:'Motion graphics para una feria de diseño gráfico.',h:'@disenounir'},
  {k:'m',i:'alcaldia',t:'Alcaldía de Segovia',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a municipal mayor’s office.',de:'Motion graphics para una alcaldía municipal.',h:'@lalcaldiasegovia'},
- {k:'m',i:'witshow',t:'The Wit Show',c:'Motion graphics',ce:'Motion graphics',d:'Animation for riddle videos on YouTube.',de:'Animación para videos de acertijos en YouTube.',h:'@thewitshow'},
- {k:'m',i:'smday',t:'Social Media Day Houston',c:'Social video',ce:'Video para redes',d:'Social media videos for a social media event.',de:'Videos para redes de un evento de redes sociales.',h:'@smdayhou'},
- {k:'m',i:'fimm',t:'FIMM Agency',c:'Social video',ce:'Video para redes',d:'Social media videos for a digital marketing agency.',de:'Videos para redes de una agencia de marketing digital.',h:'@fimmagency'},
- {k:'m',i:'dinner',t:'Dinner Twine',c:'Social video',ce:'Video para redes',d:'Social media videos for clubs and food events.',de:'Videos para redes de clubes y eventos gastronómicos.',h:'@dinnertwine'},
- {k:'m',i:'talkibc',t:'IBC Network',c:'Social video',ce:'Video para redes',d:'Social media videos for a breast cancer foundation.',de:'Videos para redes de una fundación contra el cáncer de mama.',h:'@talkibc'},
  /* social */
  {k:'s',i:'fimm',t:'FIMM Agency',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a digital marketing agency.',de:'Posts y reels para una agencia de marketing digital.',h:'@fimmagency'},
  {k:'s',i:'lisabeth',t:'LisaBeth Thomas',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a female leader and keynote speaker.',de:'Posts y reels para una líder y conferencista.',h:'@lisabeththomas'},
@@ -287,6 +311,18 @@ const P=[
  {k:'s',i:'raleigh',t:'Diocese of Raleigh',c:'Social media',ce:'Redes sociales',d:'Seasonal posts for a Catholic diocese.',de:'Posts de temporada para una diócesis católica.',h:'dorcontent.com'}
 ];
 const ix=(k,i)=>P.findIndex(p=>p.k===k&&p.i===i);
+const V=[
+ {v:'witshow',t:'The Wit Show',c:'Animated riddle video',ce:'Video animado de acertijos',d:'Animation and editing for a Spanish-language riddle video.',de:'Animación y edición para un video de acertijos en español.',h:'@thewitshow',l:'1:39'},
+ {v:'smday',t:'Social Media Day Houston',c:'Event promo reel',ce:'Reel promocional de evento',d:'Promo reel announcing the return of a social media event.',de:'Reel promocional para anunciar el regreso de un evento de redes sociales.',h:'@smdayhou',l:'0:27'},
+ {v:'dinner-club',t:'Dinner Twine',c:'Brand story reel',ce:'Reel de marca',d:'Storytelling reel for a dinner club community.',de:'Reel narrativo para una comunidad de clubes de cena.',h:'@dinnertwine',l:'0:20'},
+ {v:'fimm',t:'FIMM Agency',c:'Social reel',ce:'Reel para redes',d:'Humorous reel for a digital marketing agency.',de:'Reel con humor para una agencia de marketing digital.',h:'@fimmagency',l:'0:06'},
+ {v:'ibc-podcast',t:'IBC Network',c:'Podcast audiogram',ce:'Audiograma de podcast',d:'Podcast audiogram for a breast cancer foundation.',de:'Audiograma de podcast para una fundación contra el cáncer de mama.',h:'@talkibc',l:'0:22'},
+ {v:'dinner-hosting',t:'Dinner Twine',c:'Brand story reel',ce:'Reel de marca',d:'Reel about the joy of hosting for a dinner club community.',de:'Reel sobre la alegría de ser anfitrión para una comunidad de clubes de cena.',h:'@dinnertwine',l:'0:21'},
+ {v:'trialreel',t:'Personal brand',c:'Trial reel',ce:'Reel de prueba',d:'Short trial reel with text overlay for a personal brand.',de:'Reel de prueba corto con texto para una marca personal.',h:'',l:'0:07'},
+ {v:'ibc-dontwait',t:'IBC Network',c:'Animated awareness reel',ce:'Reel animado de concientización',d:'Animated typography reel for a breast cancer foundation.',de:'Reel con tipografía animada para una fundación contra el cáncer de mama.',h:'@talkibc',l:'0:38'},
+ {v:'dinner-friendship',t:'Dinner Twine',c:'Brand story reel',ce:'Reel de marca',d:'Short reel introducing a dinner club community.',de:'Reel corto que presenta una comunidad de clubes de cena.',h:'@dinnertwine',l:'0:13'},
+ {v:'ibc-commitment',t:'IBC Network',c:'Testimonial reel',ce:'Reel testimonial',d:'Edited testimonial with animated captions for a breast cancer foundation.',de:'Testimonio editado con subtítulos animados para una fundación contra el cáncer de mama.',h:'@talkibc',l:'0:07'}
+];
 const S=[
  ['Brand identity','Identidad de marca','Logos, palettes, type and guidelines that make a brand recognizable.','Logos, paletas, tipografía y manual para que tu marca se reconozca.',['Illustrator','Photoshop']],
  ['Social media','Redes sociales','Posts, carousels, stories and reels that stop the scroll.','Posts, carruseles, historias y reels que frenan el scroll.',['Canva','Illustrator','Photoshop']],
@@ -302,7 +338,7 @@ const T=[
 ];
 const ES={n1:'Proyectos',n2:'Redes sociales',n3:'Servicios',n4:'Sobre mí',n5:'Hablemos',h0:'diseñadora gráfica',h1:'una idea aparece,',h2:'toma forma,',h3:'evoluciona',h4:'y se convierte en marca.',h5:'Marca · Redes · Web · Motion — Trabajo para todo el mundo',
  ab:'Soy Valentina, diseñadora gráfica con <b>más de 3 años</b> ayudando a marcas a verse coherentes en todos lados, del logo al feed de Instagram y al sitio web. Primero escucho, pregunto lo necesario y entrego <b>archivos listos para usar</b>, casi siempre antes de la fecha.',
- sv:'Servicios',svs:'Desde un primer logo hasta una campaña completa, todo listo para usar.',fp:'Proyectos destacados',va:'Ver todos',sm:'Redes sociales',tp:'Publicaciones',ts:'Historias',vd:'Videos',vds:'Reels, intros y piezas animadas que le dan vida a las marcas.',vn:'Fotogramas de cada proyecto. Aquí se pueden poner los videos para que se reproduzcan.',tt:'Lo que dicen',c1:'¿Tienes una idea?',c2:'hagámosla realidad',c3:'Hablemos',loc:'Diseñadora gráfica · Trabajo remoto para todo el mundo',f1:'Escríbeme',fn:'Email, WhatsApp, Behance y LinkedIn son temporales hasta que compartas tus enlaces. © 2026 Valentina Vélez'};
+ sv:'Servicios',svs:'Desde un primer logo hasta una campaña completa, todo listo para usar.',fp:'Proyectos destacados',va:'Ver todos',sm:'Redes sociales',tp:'Publicaciones',ts:'Historias',vd:'Videos',vds:'Reels, intros y piezas animadas que le dan vida a las marcas.',mg:'Motion graphics',all:'Todos',tt:'Lo que dicen',c1:'¿Tienes una idea?',c2:'hagámosla realidad',c3:'Hablemos',loc:'Diseñadora gráfica · Trabajo remoto para todo el mundo',f1:'Escríbeme',fn:'Email, WhatsApp, Behance y LinkedIn son temporales hasta que compartas tus enlaces. © 2026 Valentina Vélez'};
 let es=false;
 const EN={};document.querySelectorAll('[data-k]').forEach(e=>EN[e.dataset.k]=e.innerHTML);
 const img=(p,pre)=>`<img src="img/c/${pre||p.k}-${p.i}.jpg" alt="${p.t}" loading="lazy" draggable="false">`;
@@ -326,6 +362,31 @@ const drawB=()=>{
  belt('bv',by('m'),(p,i,n,d)=>`<button class="card vid" data-i="${i}" data-c="Play" style="width:calc(clamp(260px,30vw,420px)*${W[(n+5)%7]})"${dup(d)}>${img(p)}<b class="play">▶</b>${label(p)}</button>`);
 };
 
+/* reels */
+const reels=document.getElementById('reels'),chips=document.getElementById('vchips');let vf='';
+const clients=[...new Set(V.map(x=>x.t))].filter(t=>V.filter(x=>x.t===t).length>1);
+const drawV=()=>{
+ reels.innerHTML=V.map((x,i)=>`<button class="reel${vf&&x.t!==vf?' hide':''}" data-v="${i}" data-c="Play" aria-label="${x.t}, ${es?x.ce:x.c}"><video src="videos/${x.v}.mp4#t=0.1" poster="img/v/${x.v}.jpg" muted loop playsinline preload="none"></video><b class="play">▶</b><em class="len">${x.l}</em><span><b>${x.t}</b><small>${es?x.ce:x.c}</small></span></button>`).join('');
+ chips.innerHTML=['',...clients].map(t=>`<button data-f="${t}" aria-pressed="${t===vf}">${t||(es?'Todos':'All')}</button>`).join('');
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vf=b.dataset.f;drawV();reels.scrollTo({left:0})});
+const vstep=d=>reels.scrollBy({left:d*(reels.querySelector('.reel:not(.hide)').offsetWidth+16)*2,behavior:'smooth'});
+document.getElementById('vprev').onclick=()=>vstep(-1);
+document.getElementById('vnext').onclick=()=>vstep(1);
+reels.addEventListener('keydown',e=>{if(e.key==='ArrowRight')vstep(1);if(e.key==='ArrowLeft')vstep(-1)});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ reels.addEventListener('pointerover',e=>{const r=e.target.closest('.reel');if(r&&!r.contains(e.relatedTarget)){const v=r.querySelector('video');v.play().catch(()=>{})}});
+ reels.addEventListener('pointerout',e=>{const r=e.target.closest('.reel');if(r&&!r.contains(e.relatedTarget))r.querySelector('video').pause()});
+}
+const showV=i=>{const list=V.map((x,j)=>j).filter(j=>!vf||V[j].t===vf);const pos=(list.indexOf(i)+list.length)%list.length;at=list[pos];const x=V[at];
+ reels.querySelectorAll('video').forEach(v=>v.pause());
+ const lb=dlg.querySelector('.lb');lb.className='lb v';
+ lb.innerHTML=`<video src="videos/${x.v}.mp4" poster="img/v/${x.v}.jpg" controls autoplay playsinline></video><div><span class="mono note">${es?x.ce:x.c}</span><h3>${x.t}</h3><p>${es?x.de:x.d}</p>${x.h?`<p><b style="color:var(--ink)">${x.h}</b></p>`:''}<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
+ const nx=d=>showV(list[(pos+d+list.length)%list.length]);
+ lb.querySelector('#lp').onclick=()=>nx(-1);lb.querySelector('#ln').onclick=()=>nx(1);dlg.dataset.m='v';
+ if(!dlg.open)dlg.showModal()};
+reels.addEventListener('click',e=>{const r=e.target.closest('.reel');if(r)showV(+r.dataset.v)});
+
 /* testimonials */
 const rail=document.getElementById('rail');
 rail.innerHTML=T.map(t=>`<figure class="q"><div class="stars">★★★★★</div><p>“${t[0]}”</p><cite class="mono">${t[1]}</cite></figure>`).join('');
@@ -341,14 +402,16 @@ document.getElementById('t-stories').onclick=()=>tab('stories');
 
 /* lightbox */
 const dlg=document.getElementById('dlg');let at=0;
-const show=i=>{at=(i+P.length)%P.length;const p=P[at];
+const show=i=>{at=(i+P.length)%P.length;const p=P[at];dlg.dataset.m='';
+ dlg.querySelector('.lb').className='lb';
  dlg.querySelector('.lb').innerHTML=`<img src="img/full/${p.k}-${p.i}.jpg" alt="${p.t}"><div><span class="mono note">${es?p.ce:p.c}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p><div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
  dlg.querySelector('#lp').onclick=()=>show(at-1);dlg.querySelector('#ln').onclick=()=>show(at+1);
  if(!dlg.open)dlg.showModal()};
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)show(+c.dataset.i)});
 dlg.querySelector('.x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;const b=dlg.querySelector(e.key==='ArrowRight'?'#ln':e.key==='ArrowLeft'?'#lp':null);if(b)b.click()});
+dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}});
 
 /* hero letters */
 const h1=document.getElementById('h1');
@@ -358,7 +421,7 @@ const split=()=>{h1.innerHTML=[...'Valentina Vélez'].map(c=>c===' '?' ':`<span>
 const setLang=v=>{es=v;document.documentElement.lang=v?'es':'en';
  document.getElementById('l-en').setAttribute('aria-pressed',!v);document.getElementById('l-es').setAttribute('aria-pressed',v);
  document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;e.innerHTML=v&&ES[k]?ES[k]:EN[k]});
- drawS();drawB();split();try{localStorage.setItem('vv-lang',v?'es':'en')}catch(_){}};
+ drawS();drawB();drawV();split();try{localStorage.setItem('vv-lang',v?'es':'en')}catch(_){}};
 document.getElementById('l-en').onclick=()=>setLang(false);
 document.getElementById('l-es').onclick=()=>setLang(true);
 let saved='en';try{saved=localStorage.getItem('vv-lang')||'en'}catch(_){}
