@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social media · Valentina Vélez</title>
+<meta name="description" content="Social media design by Valentina Vélez: posts, carousels and stories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="s" data-ten="Social media · Valentina Vélez" data-tes="Redes sociales · Valentina Vélez">
+<main id="main">
+<header class="phero">
+  <div class="blob" id="blob"></div>
+  <a class="crumb mono" href="index.html" data-k="home">← Home</a>
+  <h1><span data-k="ns">Social media</span></h1>
+  <div class="script" data-k="ss">scroll-stopping content</div>
+  <p class="sub" data-k="sd">Posts, carousels and stories for brands in the US and Latin America.</p>
+  <p class="count mono" id="count"></p>
+</header>
+<section style="padding:clamp(20px,3vw,40px) 0 clamp(64px,8vw,110px)">
+  <div class="tabs mid" role="group" aria-label="Format"><button id="t-posts" aria-pressed="true" data-k="tp">Posts</button><button id="t-stories" aria-pressed="false" data-k="ts">Stories</button></div>
+  <div id="w-posts"><div class="grid" id="gp"></div></div>
+  <div id="w-stories" class="hidden"><div class="grid st" id="gs"></div></div>
+</section>
+<section class="band center" id="more" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="h2" data-k="oc">Other categories</h2>
+    <div class="cats three" id="cats"></div>
+  </div>
+</section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
