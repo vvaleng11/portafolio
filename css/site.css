@@ -197,6 +197,19 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .grid.b{--min:440px}
 .grid.b .tile:first-child{grid-column:1/-1}
 .grid.st{--min:170px}
+/* social posts: masonry of individual posts with a client filter */
+.chips.pc{margin:0 auto 34px;max-width:1100px}
+.grid.posts{display:block;columns:4 230px;column-gap:18px;max-width:1440px}
+.grid.posts .tile{margin-bottom:26px}
+.grid.posts .tile .im{border-radius:16px}
+.grid.posts .tile .cap b{font-size:15px}
+.phead{display:flex;align-items:center;gap:22px;max-width:1100px;margin:0 auto 34px;padding:0 max(5vw,16px)}
+.phead h3{font-size:clamp(26px,3vw,38px);color:var(--pink)}
+.phead p{margin:6px 0 4px;color:var(--soft)}
+.lg{flex:none;display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:10px 16px;height:64px;max-width:220px}
+.lg img{max-height:44px;width:auto;object-fit:contain}
+.lb .lg{align-self:flex-start;height:56px}
+@media(max-width:600px){.phead{flex-direction:column;align-items:flex-start;gap:14px}.chips.pc{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.chips.pc button{flex:none}}
 .grid.mas{display:block;columns:2 340px;max-width:1100px;column-gap:20px}
 .grid.mas .tile{margin-bottom:30px}
 .tile{display:block;width:100%;break-inside:avoid;margin:0;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}

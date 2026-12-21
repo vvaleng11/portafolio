@@ -87,7 +87,7 @@ const cats=()=>{const el=$('cats');if(!el)return;
  el.innerHTML=C.filter(c=>c.k!==page).map(c=>`<a class="cat" href="${c.href}" data-c="${es?'Ver':'Open'}"><img src="${c.cover}" alt="" loading="lazy"><em class="n mono">${nOf(c.k)}</em><i>↗</i><div><h3>${es?c.es:c.en}</h3><p>${es?c.des:c.den}</p></div></a>`).join('')};
 const count=()=>{const el=$('count');if(!el)return;const n=by(page).length;
  el.textContent=page==='m'?(es?`${V.length} videos · ${n} piezas de motion graphics`:`${V.length} videos · ${n} motion graphics pieces`)
-  :page==='s'?(es?`${n} marcas`:`${n} brands`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyectos`:`${n} projects`)};
+  :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyectos`:`${n} projects`)};
 
 /* ---------- services + testimonials (home) ---------- */
 const drawS=()=>{const sg=$('sgrid');if(sg)sg.innerHTML=S.map(s=>`<div class="s"><div><h3>${es?s[1]:s[0]}</h3><p>${es?s[3]:s[2]}</p></div><div class="tools">${s[4].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')};
@@ -120,6 +120,33 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;const b=dlg.querySelector(e.key==='ArrowRight'?'#ln':e.key==='ArrowLeft'?'#lp':null);if(b)b.click()});
 dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}});
 
+/* ---------- social posts (social media page): one tile per post, filter by client ---------- */
+const gp=$('gp'),pchips=$('pchips'),phead=$('phead');let pf='',PQ=[];
+const logo=i=>LG.includes(i)?`<span class="lg"><img src="img/logo/${i}.png" alt=""></span>`:'';
+/* posts in view: one client's, or all of them dealt round-robin so brands mix across the grid */
+const plist=()=>{const ks=PQ.map((_,k)=>k);if(pf)return ks.filter(k=>P[PQ[k].j].i===pf);
+ const g={};ks.forEach(k=>(g[PQ[k].j]=g[PQ[k].j]||[]).push(k));const L=Object.values(g),out=[];
+ for(let r=0;out.length<ks.length;r++)L.forEach(l=>{if(l[r]!==undefined)out.push(l[r])});return out};
+const posts=()=>{if(!gp)return;
+ /* every client's individual posts, or its overview image while the posts are still on the way */
+ PQ=by('s').flatMap(j=>{const p=P[j],n=SP[p.i];return n?[...Array(n)].map((_,k)=>({j,t:`img/sp/t/${p.i}-${k+1}.jpg`,f:`img/sp/${p.i}-${k+1}.jpg`,n:k+1,of:n})):p.ns?[]:[{j,t:`img/c/s-${p.i}.jpg`,f:`img/full/s-${p.i}.jpg`,n:1,of:1}]});
+ const show=plist();
+ gp.innerHTML=show.map(k=>{const q=PQ[k],p=P[q.j];return`<button class="tile" data-q="${k}" data-c="${es?'Ver':'View'}"><span class="im"><img src="${q.t}" alt="${p.t}${q.of>1?' · post '+q.n:''}" loading="lazy" draggable="false"></span><span class="cap"><b>${p.t}</b><small>${p.h}</small></span></button>`}).join('');
+ if(pchips)pchips.innerHTML=['',...by('s').map(j=>P[j].i)].map(i=>`<button data-f="${i}" aria-pressed="${i===pf}">${i?P[ix('s',i)].t:(es?'Todas':'All')}</button>`).join('');
+ if(phead){const p=pf&&P[ix('s',pf)];phead.classList.toggle('hidden',!p);
+  if(p)phead.innerHTML=`${logo(p.i)}<div><h3>${p.t}</h3><p>${es?p.de:p.d}</p><small class="mono note">${p.h}</small></div>`}
+};
+if(gp){
+ pchips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pf=b.dataset.f;posts()});
+ const showQ=k=>{const list=plist();const pos=list.indexOf(k);const q=PQ[k],p=P[q.j];
+  dlg.classList.remove('vd');const lb=dlg.querySelector('.lb');lb.className='lb';
+  lb.innerHTML=`<img src="${q.f}" alt="${p.t}"><div>${logo(p.i)}<span class="mono note">${es?p.ce:p.c}${q.of>1?` · ${q.n}/${q.of}`:''}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p><div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
+  const step=d=>showQ(list[(pos+d+list.length)%list.length]);
+  dlg.querySelector('#lp').onclick=()=>step(-1);dlg.querySelector('#ln').onclick=()=>step(1);
+  if(!dlg.open)dlg.showModal()};
+ gp.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)showQ(+t.dataset.q)});
+}
+
 /* ---------- reels (home: a few, motion page: all with client filter) ---------- */
 const reels=$('reels'),chips=$('vchips');let vf='';
 const VL=home?['witshow','smday','dinner-club','ibc-dontwait'].map(v=>V.findIndex(x=>x.v===v)):V.map((_,i)=>i);
@@ -151,8 +178,8 @@ const draw=()=>{
  belt('b1','f',FEAT,0);
  grid('gb','b',by('b'));
  grid('gw','w',by('w'));
- grid('gp','s',by('s'));
- grid('gs','st',by('s'),'p');
+ posts();
+ grid('gs','st',by('s').filter(i=>!P[i].ns),'p');
  grid('gm','m',by('m'));
  cats();count();drawS();drawV();
 };
