@@ -124,9 +124,11 @@ nav ul a:hover::after{scale:1}
 .vr button{border-color:var(--ink);color:var(--ink)}
 .vr button:hover{background:var(--pink);border-color:var(--pink);color:#2a1d26}
 .mg{margin-top:clamp(56px,7vw,96px);font-size:12px;color:var(--soft);padding-inline:16px}
-.lb.v{grid-template-columns:auto minmax(0,1fr)}
-.lb.v video{display:block;height:min(82vh,760px);aspect-ratio:9/16;max-width:100%;background:#000;border-radius:26px 0 0 26px}
-@media(max-width:700px){.lb.v{grid-template-columns:1fr}.lb.v video{height:auto;width:100%;max-height:70vh;border-radius:26px 26px 0 0}}
+dialog.vd{width:min(calc(min(90vh,1000px)*9/16),94vw);max-width:94vw;background:transparent;box-shadow:none;overflow:visible}
+.lb.v{display:block}
+.lb.v video{display:block;width:100%;aspect-ratio:9/16;max-height:90vh;object-fit:contain;background:#000;border-radius:26px}
+dialog.vd .x{top:-14px;right:-14px}
+@media(max-width:700px){dialog.vd .x{top:8px;right:8px}}
 
 /* testimonials */
 .tw{background:var(--pink);color:#2a1d26}
@@ -381,9 +383,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 const showV=i=>{const list=V.map((x,j)=>j).filter(j=>!vf||V[j].t===vf);const pos=(list.indexOf(i)+list.length)%list.length;at=list[pos];const x=V[at];
  reels.querySelectorAll('video').forEach(v=>v.pause());
  const lb=dlg.querySelector('.lb');lb.className='lb v';
- lb.innerHTML=`<video src="videos/${x.v}.mp4" poster="img/v/${x.v}.jpg" controls autoplay playsinline></video><div><span class="mono note">${es?x.ce:x.c}</span><h3>${x.t}</h3><p>${es?x.de:x.d}</p>${x.h?`<p><b style="color:var(--ink)">${x.h}</b></p>`:''}<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
- const nx=d=>showV(list[(pos+d+list.length)%list.length]);
- lb.querySelector('#lp').onclick=()=>nx(-1);lb.querySelector('#ln').onclick=()=>nx(1);dlg.dataset.m='v';
+ lb.innerHTML=`<video src="videos/${x.v}.mp4" poster="img/v/${x.v}.jpg" controls autoplay playsinline aria-label="${x.t}"></video>`;
+ dlg.classList.add('vd');
  if(!dlg.open)dlg.showModal()};
 reels.addEventListener('click',e=>{const r=e.target.closest('.reel');if(r)showV(+r.dataset.v)});
 
@@ -402,7 +403,7 @@ document.getElementById('t-stories').onclick=()=>tab('stories');
 
 /* lightbox */
 const dlg=document.getElementById('dlg');let at=0;
-const show=i=>{at=(i+P.length)%P.length;const p=P[at];dlg.dataset.m='';
+const show=i=>{at=(i+P.length)%P.length;const p=P[at];dlg.dataset.m='';dlg.classList.remove('vd');
  dlg.querySelector('.lb').className='lb';
  dlg.querySelector('.lb').innerHTML=`<img src="img/full/${p.k}-${p.i}.jpg" alt="${p.t}"><div><span class="mono note">${es?p.ce:p.c}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p><div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
  dlg.querySelector('#lp').onclick=()=>show(at-1);dlg.querySelector('#ln').onclick=()=>show(at+1);
