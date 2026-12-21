@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentina Vélez portfolio</title>
+<meta name="claude:search" content="An interactive one-page portfolio website for a freelance graphic designer, with English and Spanish versions. Visitors browse sliding rows of featured projects, social media posts and stories, reels, services, testimonials and a contact call to action. Dark warm layout with a floating pill navigation, pink accents, large rounded type and playful hover effects, like a design studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1e1a20;--bg2:#272129;--ink:#f7eef4;--soft:#c4b4bf;--pink:#f4bfe3;--violet:#9b6bff;--line:#3a3139}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;line-height:1.02;font-weight:600;letter-spacing:-.045em}
+.mono{font-family:"Space Mono",ui-monospace,monospace;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.band{padding:clamp(64px,9vw,130px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.center{text-align:center}
+.h2{font-size:clamp(40px,6.6vw,96px);color:var(--pink)}
+.sub{color:var(--soft);font-size:clamp(16px,1.4vw,19px);max-width:34em;margin:18px auto 0}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--pink);color:#2a1d26;text-decoration:none;font-size:13px;border:0;cursor:pointer;transition:background .25s,transform .25s}
+.pill:hover{background:#fff;transform:translateY(-2px)}
+.pill.big{min-height:60px;padding:0 40px;font-size:16px}
+.pill:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.note{font-size:13px;color:var(--soft);opacity:.8}
+
+/* top strip + floating nav */
+.strip{height:18px;background:var(--pink)}
+nav{position:sticky;top:14px;z-index:30;margin:-4px auto 0;width:min(900px,calc(100% - 24px));display:flex;align-items:center;gap:clamp(10px,2vw,26px);padding:10px 10px 10px 22px;border:1px solid #ffffff2a;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px)}
+.logo{text-decoration:none;line-height:1;display:flex;flex-direction:column}
+.logo b{font:400 28px "Pinyon Script",cursive;color:var(--ink)}
+.logo small{font:700 8px "Space Mono",monospace;color:var(--soft);letter-spacing:.06em;margin-top:-2px}
+nav ul{display:flex;gap:clamp(12px,2vw,24px);list-style:none;margin:0 auto;padding:0}
+nav ul a{text-decoration:none;font-size:12px;position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--pink);scale:0 1;transition:scale .3s}
+nav ul a:hover::after{scale:1}
+.lang{display:flex;border:1px solid #ffffff55;border-radius:999px;padding:3px}
+.lang button{min-width:40px;min-height:30px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:700 11px "Space Mono",monospace;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){nav ul{display:none}nav{justify-content:space-between}.lang{margin-left:auto}}
+
+/* hero */
+.hero{min-height:calc(100svh - 60px);display:grid;place-items:center;text-align:center;padding:40px max(5vw,16px) 60px;position:relative;overflow:hidden;isolation:isolate}
+.hero h1{font-size:clamp(56px,12vw,190px);color:var(--pink);font-weight:600}
+.hero h1 span{display:inline-block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.hero h1 span:hover{transform:translateY(-14px) rotate(-6deg)}
+.script{font:400 clamp(34px,5vw,74px) "Pinyon Script",cursive;color:var(--ink);margin-top:-.25em;letter-spacing:0}
+.steps{display:grid;gap:4px;margin:38px auto 0;width:min(560px,100%);font-size:clamp(17px,2vw,24px);font-weight:300}
+.steps span:nth-child(1){justify-self:start}.steps span:nth-child(2){justify-self:center}.steps span:nth-child(3){justify-self:end}.steps span:nth-child(4){justify-self:center;color:var(--pink);font-weight:500}
+.label{margin-top:34px;color:var(--soft);font-size:12px}
+.blob{position:absolute;left:50%;top:50%;width:42vmax;height:42vmax;margin:-21vmax 0 0 -21vmax;border-radius:50%;background:radial-gradient(circle,#9b6bff55,transparent 65%);pointer-events:none;z-index:-1;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.photo{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#7b4dff;rotate:-3deg;transition:rotate .5s}
+.photo:hover{rotate:0deg}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about p{font-size:clamp(20px,2.4vw,32px);line-height:1.35;font-weight:300;margin:0}
+.about p b{color:var(--pink);font-weight:500}
+@media(max-width:760px){.about{grid-template-columns:1fr}.photo{max-width:340px}}
+
+/* services */
+.svc{background:var(--bg2)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-top:clamp(36px,5vw,64px)}
+.s{position:relative;border:1px solid var(--line);border-radius:24px;padding:26px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .35s,border-color .3s;text-align:start}
+.s::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:80%;background:radial-gradient(circle,var(--pink),transparent 70%);opacity:0;transition:opacity .4s}
+.s:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--pink)}
+.s:hover::before{opacity:.25}
+.s h3{font-size:clamp(24px,2.3vw,30px);letter-spacing:-.03em}
+.s p{color:var(--soft);margin:10px 0 0;font-size:15px}
+.s .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.s .tools span{font-size:11px;border:1px solid #ffffff33;border-radius:999px;padding:3px 10px}
+
+/* belts (featured, posts, stories, videos) */
+.belt-wrap{overflow:hidden;margin-top:16px}
+.belt{display:flex;gap:16px;width:max-content;animation:belt var(--d,70s) linear infinite}
+.belt.rev{animation-direction:reverse}
+.belt-wrap:hover .belt{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(calc(-50% - 8px))}}
+.card{position:relative;flex:none;height:clamp(260px,30vw,420px);border-radius:22px;overflow:hidden;cursor:pointer;background:#333;border:0;padding:0;color:#fff;font:inherit;text-align:start}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000c)}
+.card span{position:absolute;left:18px;right:66px;bottom:16px;z-index:1;font-size:clamp(15px,1.5vw,20px);line-height:1.2}
+.card b{font-weight:700}
+.card i{position:absolute;right:14px;bottom:12px;z-index:1;width:42px;height:42px;border-radius:50%;background:var(--pink);color:#2a1d26;display:grid;place-items:center;font-style:normal;opacity:0;scale:.4;transition:.3s cubic-bezier(.3,1.5,.5,1)}
+.card:hover img{scale:1.07}
+.card:hover i{opacity:1;scale:1}
+.belt-wrap:hover .card:not(:hover){filter:brightness(.6)}
+.tabs{display:inline-flex;gap:6px;margin-top:28px;padding:5px;border:1px solid #ffffff33;border-radius:999px}
+.tabs button{min-height:40px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:700 12px "Space Mono",monospace;text-transform:uppercase;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--pink);color:#2a1d26}
+.post{height:clamp(280px,28vw,400px);aspect-ratio:6/5}
+.post img{object-position:50% 50%}
+.story{background:#f1eff0}
+.story img{object-fit:contain;object-position:50% 100%}
+.card.vid img,.card img{object-position:50% 50%}
+.story{height:clamp(340px,36vw,520px);aspect-ratio:9/16}
+.vid .play{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;background:#ffffffd9;color:#2a1d26;display:grid;place-items:center;font-size:22px;z-index:2;transition:scale .3s}
+.vid:hover .play{scale:1.15}
+.hidden{display:none}
+
+/* testimonials */
+.tw{background:var(--pink);color:#2a1d26}
+.tw .h2{color:#2a1d26}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:clamp(32px,4vw,56px);scrollbar-width:none;text-align:start}
+.rail::-webkit-scrollbar{display:none}
+.q{flex:0 0 min(440px,86%);scroll-snap-align:start;margin:0;background:#fff7fc;border-radius:26px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px;transition:transform .3s,rotate .3s}
+.q:nth-child(odd):hover{transform:translateY(-6px);rotate:-1.5deg}.q:nth-child(even):hover{transform:translateY(-6px);rotate:1.5deg}
+.q p{margin:0;font-size:17px;flex:1}
+.q cite{font-style:normal;font-size:12px}
+.stars{letter-spacing:3px;color:#d1489b}
+.arrows{display:flex;gap:10px;justify-content:center;margin-top:20px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid #2a1d26;background:transparent;color:#2a1d26;font-size:20px;cursor:pointer}
+.arrows button:hover{background:#2a1d26;color:var(--pink)}
+
+/* contact + footer */
+.cta h2{font-size:clamp(48px,10vw,150px);color:var(--pink)}
+.cta .script{display:block;margin:0 0 34px}
+footer{border-top:1px solid var(--line);padding:30px max(5vw,16px) 40px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.foot ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.foot ul a{display:inline-flex;min-height:44px;align-items:center;padding:0 18px;border:1px solid #ffffff33;border-radius:999px;text-decoration:none;font-size:12px;transition:.25s}
+.foot ul a:hover{background:var(--pink);color:#2a1d26;border-color:var(--pink)}
+
+/* lightbox */
+dialog{border:0;padding:0;border-radius:26px;max-width:min(920px,94vw);width:100%;background:var(--bg2);color:var(--ink);box-shadow:0 40px 100px -30px #000}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{opacity:0;scale:.92}}
+.lb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lb img{width:100%;height:100%;max-height:82vh;object-fit:contain;background:#efebe5}
+.lb div{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.lb h3{font-size:clamp(28px,3vw,40px);color:var(--pink)}
+.lb p{margin:0;color:var(--soft)}
+.lb .nav{display:flex;gap:10px;margin-top:auto}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--pink);color:#2a1d26;font-size:18px;cursor:pointer;z-index:2}
+@media(max-width:700px){.lb{grid-template-columns:1fr}.lb img{max-height:50vh}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--pink);pointer-events:none;z-index:50;transition:width .25s,height .25s,margin .25s;display:grid;place-items:center;color:#2a1d26;font:700 11px "Space Mono",monospace}
+.cur.big{width:76px;height:76px;margin:-38px 0 0 -38px}
+.cur.big::after{content:attr(data-t)}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.belt-wrap{overflow-x:auto}.cur{display:none}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur" data-t="View"></div>
+<div class="strip"></div>
+<nav>
+  <a class="logo" href="#top"><b>Valentina</b><small>GRAPHIC DESIGNER</small></a>
+  <ul class="mono">
+    <li><a href="#work" data-k="n1">Projects</a></li>
+    <li><a href="#social" data-k="n2">Social media</a></li>
+    <li><a href="#services" data-k="n3">Services</a></li>
+    <li><a href="#about" data-k="n4">About</a></li>
+  </ul>
+  <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-es" aria-pressed="false">ES</button></div>
+  <a class="pill mono" href="#contact" data-k="n5" data-c="Hi!">Let's talk</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob" id="blob"></div>
+  <div>
+    <h1 id="h1">Valentina Vélez</h1>
+    <div class="script" data-k="h0">graphic designer</div>
+    <div class="steps"><span data-k="h1">an idea appears,</span><span data-k="h2">takes shape,</span><span data-k="h3">evolves</span><span data-k="h4">and becomes a brand.</span></div>
+    <div class="label mono" data-k="h5">Brand · Social · Web · Motion — Working worldwide</div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="photo"><img src="img/val.jpg" alt="Valentina Vélez"></div>
+    <p data-k="ab">I'm Valentina, a graphic designer with <b>3+ years</b> helping brands look consistent everywhere they show up, from the logo to the Instagram feed to the website. I listen first, ask the right questions and deliver <b>ready-to-use files</b>, usually ahead of deadline.</p>
+  </div>
+</section>
+
+<section class="band svc center" id="services">
+  <div class="wrap">
+    <h2 class="h2" data-k="sv">Services</h2>
+    <p class="sub" data-k="svs">From a first logo to a full campaign, every file ready to use.</p>
+    <div class="sgrid" id="sgrid"></div>
+  </div>
+</section>
+
+<section class="center" id="work" style="padding:clamp(64px,9vw,130px) 0 clamp(40px,5vw,70px)">
+  <h2 class="h2" style="padding-inline:16px" data-k="fp">Featured projects</h2>
+  <div style="margin-top:22px"><a class="pill mono" href="#social" data-k="va">View all</a></div>
+  <div class="belt-wrap" style="margin-top:clamp(32px,4vw,56px)"><div class="belt" id="b1"></div></div>
+  <div class="belt-wrap"><div class="belt rev" id="b2" style="--d:85s"></div></div>
+</section>
+
+<section class="center" id="social" style="padding:clamp(64px,9vw,130px) 0 clamp(40px,5vw,70px);background:var(--bg2)">
+  <h2 class="h2" style="padding-inline:16px" data-k="sm">Social media</h2>
+  <div class="tabs" role="group" aria-label="Format"><button id="t-posts" aria-pressed="true" data-k="tp">Posts</button><button id="t-stories" aria-pressed="false" data-k="ts">Stories</button></div>
+  <div class="belt-wrap" id="w-posts" style="margin-top:36px"><div class="belt" id="bp" style="--d:60s"></div></div>
+  <div class="belt-wrap hidden" id="w-stories" style="margin-top:36px"><div class="belt rev" id="bs" style="--d:60s"></div></div>
+</section>
+
+<section class="center" id="videos" style="padding:clamp(64px,9vw,130px) 0 clamp(40px,5vw,70px)">
+  <h2 class="h2" style="padding-inline:16px" data-k="vd">Videos</h2>
+  <p class="sub" style="padding-inline:16px" data-k="vds">Reels, intros and animated pieces that bring brands to life.</p>
+  <div class="belt-wrap" style="margin-top:36px"><div class="belt" id="bv" style="--d:55s"></div></div>
+  <p class="note" style="margin-top:14px;padding-inline:16px" data-k="vn">Stills from each project. The videos themselves can be added here as playable reels.</p>
+</section>
+
+<section class="band tw center" id="kind-words">
+  <div class="wrap">
+    <h2 class="h2" data-k="tt">Kind words</h2>
+    <div class="rail" id="rail" tabindex="0"></div>
+    <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+  </div>
+</section>
+
+<section class="band cta center" id="contact">
+  <h2 data-k="c1">Have an idea?</h2>
+  <span class="script" data-k="c2">let's make it happen</span>
+  <a class="pill mono big" href="mailto:hello@example.com" data-k="c3" data-c="✉">Let's talk</a>
+</section>
+
+<footer>
+  <div class="foot">
+    <div><div class="logo"><b>Valentina Vélez</b></div><div class="note" data-k="loc">Graphic designer · Working remotely worldwide</div></div>
+    <ul class="mono">
+      <li><a href="#contact" data-k="f1">Write to me</a></li>
+      <li><a href="#contact">WhatsApp</a></li>
+      <li><a href="https://www.instagram.com/valentinavelezg/">Instagram</a></li>
+      <li><a href="#contact">Behance</a></li>
+      <li><a href="#contact">LinkedIn</a></li>
+    </ul>
+  </div>
+  <p class="note" data-k="fn">Email, WhatsApp, Behance and LinkedIn are placeholders until you share your links. © 2026 Valentina Vélez</p>
+</footer>
+
+<dialog id="dlg" aria-label="Project"><button class="x" aria-label="Close">✕</button><div class="lb"></div></dialog>
+
+<script>
+{
+const P=[
+ /* brand */
+ {k:'b',i:'epicurean',t:'Epicurean',c:'Brand identity',ce:'Identidad de marca',d:'Identity and brand resources for a gastronomy and real estate project. 2025.',de:'Identidad y recursos de marca para un proyecto gastronómico e inmobiliario. 2025.',h:'@epicurean'},
+ {k:'b',i:'camp',t:'Campamento de Diseño',c:'Brand identity',ce:'Identidad de marca',d:'Identity for a graphic design camp. 2025.',de:'Identidad para un campamento de diseño gráfico. 2025.',h:'@disenouniremington'},
+ {k:'b',i:'symposium',t:'Voces & Territorio',c:'Brand identity',ce:'Identidad de marca',d:'Identity for the 5th Divergent Design Symposium. 2025.',de:'Identidad para el 5.º Simposio de Diseño Divergente. 2025.',h:'@disenouniremington'},
+ {k:'b',i:'visualmente',t:'Visualmente',c:'Brand identity',ce:'Identidad de marca',d:'Identity for a graphic design magazine. 2025.',de:'Identidad para una revista de diseño gráfico. 2025.',h:'@visualmente'},
+ {k:'b',i:'latidos',t:'Latidos de Familia',c:'Brand identity',ce:'Identidad de marca',d:'Identity for an interactive web family album. 2025.',de:'Identidad para un álbum familiar web interactivo. 2025.',h:'@latidosdefamilia'},
+ {k:'b',i:'epo',t:'EPO Héroes',c:'Brand identity',ce:'Identidad de marca',d:'Identity for children’s board games. 2025.',de:'Identidad para juegos de mesa infantiles. 2025.',h:'@epoherorescolombianos'},
+ {k:'b',i:'harmony',t:'Harmony Dent',c:'Brand identity',ce:'Identidad de marca',d:'Identity for a dental practice. 2025.',de:'Identidad para un consultorio odontológico. 2025.',h:'@harmonydent'},
+ {k:'b',i:'fernanda',t:'Dra. Fernanda Roca',c:'Brand identity',ce:'Identidad de marca',d:'Identity for aesthetic medicine. 2024.',de:'Identidad para medicina estética. 2024.',h:'@dra.fernandaroca'},
+ {k:'b',i:'astrea',t:'Astrea',c:'Brand identity',ce:'Identidad de marca',d:'Identity for a traditional Colombian soap brand. 2025.',de:'Identidad para una marca tradicional colombiana de jabones. 2025.',h:'@astrea'},
+ /* web */
+ {k:'w',i:'artico',t:'Ártico Arquitectura',c:'Web design',ce:'Diseño web',d:'Website design and development for an architecture studio.',de:'Diseño y desarrollo web para un estudio de arquitectura.',h:'artico.com.co'},
+ {k:'w',i:'edutech',t:'Edutech',c:'Web design',ce:'Diseño web',d:'Website design and development for an online course platform.',de:'Diseño y desarrollo web para una plataforma de cursos.',h:'@edutechdigital'},
+ {k:'w',i:'udea',t:'Universidad de Antioquia',c:'Web design',ce:'Diseño web',d:'Website design and development for an animal laboratory.',de:'Diseño y desarrollo web para un laboratorio animal.',h:'@udea'},
+ {k:'w',i:'natalia',t:'Natalia Jaramillo',c:'Web design',ce:'Diseño web',d:'Website design and development for a body contouring medical practice.',de:'Diseño y desarrollo web para medicina de otomodelación.',h:'dranataliajaramillo.com'},
+ {k:'w',i:'cafestival',t:'Cafestival',c:'Web design',ce:'Diseño web',d:'Website design and development for a Colombian coffee festival.',de:'Diseño y desarrollo web para un festival de café colombiano.',h:'@cafestival_'},
+ {k:'w',i:'birds',t:'Colombian Birds',c:'Web design',ce:'Diseño web',d:'Website design and development for a coffee event.',de:'Diseño y desarrollo web para un evento de café.',h:'@colombianbirds'},
+ {k:'w',i:'latidos',t:'Latidos de Familia',c:'Web design',ce:'Diseño web',d:'Website design and development for an interactive family album.',de:'Diseño y desarrollo web para un álbum familiar interactivo.',h:'@latidosdefamilia'},
+ /* motion */
+ {k:'m',i:'letras',t:'Letras sin Hogar',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a live writing project.',de:'Motion graphics para un proyecto de escritura en vivo.',h:'@letrasinhogar'},
+ {k:'m',i:'congreso',t:'Congreso de Comunicación',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a communication conference.',de:'Motion graphics para un congreso de comunicación.',h:'@congresodec_'},
+ {k:'m',i:'disenounir',t:'Voces & Territorio',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a graphic design fair.',de:'Motion graphics para una feria de diseño gráfico.',h:'@disenounir'},
+ {k:'m',i:'alcaldia',t:'Alcaldía de Segovia',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a municipal mayor’s office.',de:'Motion graphics para una alcaldía municipal.',h:'@lalcaldiasegovia'},
+ {k:'m',i:'witshow',t:'The Wit Show',c:'Motion graphics',ce:'Motion graphics',d:'Animation for riddle videos on YouTube.',de:'Animación para videos de acertijos en YouTube.',h:'@thewitshow'},
+ {k:'m',i:'smday',t:'Social Media Day Houston',c:'Social video',ce:'Video para redes',d:'Social media videos for a social media event.',de:'Videos para redes de un evento de redes sociales.',h:'@smdayhou'},
+ {k:'m',i:'fimm',t:'FIMM Agency',c:'Social video',ce:'Video para redes',d:'Social media videos for a digital marketing agency.',de:'Videos para redes de una agencia de marketing digital.',h:'@fimmagency'},
+ {k:'m',i:'dinner',t:'Dinner Twine',c:'Social video',ce:'Video para redes',d:'Social media videos for clubs and food events.',de:'Videos para redes de clubes y eventos gastronómicos.',h:'@dinnertwine'},
+ {k:'m',i:'talkibc',t:'IBC Network',c:'Social video',ce:'Video para redes',d:'Social media videos for a breast cancer foundation.',de:'Videos para redes de una fundación contra el cáncer de mama.',h:'@talkibc'},
+ /* social */
+ {k:'s',i:'fimm',t:'FIMM Agency',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a digital marketing agency.',de:'Posts y reels para una agencia de marketing digital.',h:'@fimmagency'},
+ {k:'s',i:'lisabeth',t:'LisaBeth Thomas',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a female leader and keynote speaker.',de:'Posts y reels para una líder y conferencista.',h:'@lisabeththomas'},
+ {k:'s',i:'honestly',t:'Honestly Texas Rice',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a rice brand in Texas.',de:'Posts y reels para una marca de arroz en Texas.',h:'@honestlytexasrice'},
+ {k:'s',i:'cafestival',t:'Cafestival',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a coffee festival.',de:'Posts e historias para un festival de café.',h:'@cafestival'},
+ {k:'s',i:'epicurean',t:'Epicurean',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a gastronomy and real estate project.',de:'Posts e historias para un proyecto gastronómico e inmobiliario.',h:'@epicurean'},
+ {k:'s',i:'drpanta',t:'Dr. Panta',c:'Social media',ce:'Redes sociales',d:'Posts for a doctor’s digital marketing event.',de:'Posts para el evento de marketing digital de una doctora.',h:'@doctorpanta'},
+ {k:'s',i:'abwa',t:'ABWA',c:'Social media',ce:'Redes sociales',d:'Posts and reels for the American Business Women’s Association.',de:'Posts y reels para la American Business Women’s Association.',h:'@americanbusinesswomensassn'},
+ {k:'s',i:'emailand',t:'Emailand',c:'Social media',ce:'Redes sociales',d:'Instagram and LinkedIn content for an email marketing studio.',de:'Contenido de Instagram y LinkedIn para un estudio de email marketing.',h:'@emailand'},
+ {k:'s',i:'wok',t:'123 Wok',c:'Social media',ce:'Redes sociales',d:'Posts and stories for an Asian cuisine restaurant.',de:'Posts e historias para un restaurante de cocina asiática.',h:'@123wok'},
+ {k:'s',i:'construnetwork',t:'Construnetwork',c:'Social media',ce:'Redes sociales',d:'Posts and stories for annual golf events in the Dominican Republic.',de:'Posts e historias para eventos de golf en República Dominicana.',h:'@construnetwork'},
+ {k:'s',i:'frunch',t:'Frunch',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a healthy snacks brand.',de:'Posts e historias para una marca de snacks saludables.',h:'@frunchfoods'},
+ {k:'s',i:'appsedation',t:'AAP Sedation',c:'Social media',ce:'Redes sociales',d:'Posts for a team of anesthesia specialists.',de:'Posts para un equipo de especialistas en anestesia.',h:'@appsedation'},
+ {k:'s',i:'aireserv',t:'Aire Serv',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a residential and commercial HVAC company.',de:'Posts y reels para una empresa de climatización.',h:'@aireserv'},
+ {k:'s',i:'raleigh',t:'Diocese of Raleigh',c:'Social media',ce:'Redes sociales',d:'Seasonal posts for a Catholic diocese.',de:'Posts de temporada para una diócesis católica.',h:'dorcontent.com'}
+];
+const ix=(k,i)=>P.findIndex(p=>p.k===k&&p.i===i);
+const S=[
+ ['Brand identity','Identidad de marca','Logos, palettes, type and guidelines that make a brand recognizable.','Logos, paletas, tipografía y manual para que tu marca se reconozca.',['Illustrator','Photoshop']],
+ ['Social media','Redes sociales','Posts, carousels, stories and reels that stop the scroll.','Posts, carruseles, historias y reels que frenan el scroll.',['Canva','Illustrator','Photoshop']],
+ ['Web design','Diseño web','Clear, mobile-first websites and clickable prototypes.','Sitios web claros, pensados para el celular, y prototipos.',['WordPress','Figma','XD']],
+ ['Motion media','Motion media','Animated intros, logo reveals and illustrated videos.','Intros animadas, animación de logos y videos ilustrados.',['After Effects','Illustrator']],
+ ['Editorial & print','Editorial e impresos','Brochures, catalogs and ads ready for print.','Brochures, catálogos y piezas listas para imprimir.',['InDesign','Illustrator','Photoshop']]
+];
+const T=[
+ ['She is very professional, takes the time to ask, to listen, and to do a great job! I can not be happier with the final result! 100% recommended.','Animation intro creator for YouTube'],
+ ['I had the opportunity to work with Valentina and I can affirm that she is an exceptional professional. The quality of her work exceeded our expectations and the project was delivered well ahead of the agreed deadline. I recommend her services with complete confidence.','Portfolio for architectural design'],
+ ['It was a pleasure working with Valentina, her job exceeded expectations!!! I’ll definitely hire her again! 100% recommended.','Graphic designer, growing beauty brand'],
+ ['It has been absolutely amazing working with Valentina! She is incredibly talented, consistently producing outstanding graphic design work. Her creativity with social media imagery always impresses me. She communicates clearly, delivers fast revisions, and is extremely reliable and professional.','Canva graphic designer']
+];
+const ES={n1:'Proyectos',n2:'Redes sociales',n3:'Servicios',n4:'Sobre mí',n5:'Hablemos',h0:'diseñadora gráfica',h1:'una idea aparece,',h2:'toma forma,',h3:'evoluciona',h4:'y se convierte en marca.',h5:'Marca · Redes · Web · Motion — Trabajo para todo el mundo',
+ ab:'Soy Valentina, diseñadora gráfica con <b>más de 3 años</b> ayudando a marcas a verse coherentes en todos lados, del logo al feed de Instagram y al sitio web. Primero escucho, pregunto lo necesario y entrego <b>archivos listos para usar</b>, casi siempre antes de la fecha.',
+ sv:'Servicios',svs:'Desde un primer logo hasta una campaña completa, todo listo para usar.',fp:'Proyectos destacados',va:'Ver todos',sm:'Redes sociales',tp:'Publicaciones',ts:'Historias',vd:'Videos',vds:'Reels, intros y piezas animadas que le dan vida a las marcas.',vn:'Fotogramas de cada proyecto. Aquí se pueden poner los videos para que se reproduzcan.',tt:'Lo que dicen',c1:'¿Tienes una idea?',c2:'hagámosla realidad',c3:'Hablemos',loc:'Diseñadora gráfica · Trabajo remoto para todo el mundo',f1:'Escríbeme',fn:'Email, WhatsApp, Behance y LinkedIn son temporales hasta que compartas tus enlaces. © 2026 Valentina Vélez'};
+let es=false;
+const EN={};document.querySelectorAll('[data-k]').forEach(e=>EN[e.dataset.k]=e.innerHTML);
+const img=(p,pre)=>`<img src="img/c/${pre||p.k}-${p.i}.jpg" alt="${p.t}" loading="lazy" draggable="false">`;
+
+/* services */
+const sg=document.getElementById('sgrid');
+const drawS=()=>{sg.innerHTML=S.map(s=>`<div class="s"><div><h3>${es?s[1]:s[0]}</h3><p>${es?s[3]:s[2]}</p></div><div class="tools">${s[4].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')};
+
+/* belts */
+const W=[1.45,.85,1.25,.9,1.35,.8,1.1];
+const belt=(id,idx,make)=>{document.getElementById(id).innerHTML=[0,1].map(d=>idx.map((i,n)=>make(P[i],i,n,d)).join('')).join('')};
+const label=p=>`<span><b>${p.t}</b> — ${es?p.ce:p.c}</span><i>↗</i>`;
+const dup=d=>d?' tabindex="-1" aria-hidden="true"':'';
+const by=k=>P.map((p,i)=>[p,i]).filter(([p])=>p.k===k).map(([,i])=>i);
+const wide=(p,i,n,d,o)=>`<button class="card" data-i="${i}" style="width:calc(clamp(260px,30vw,420px)*${W[(n+o)%7]})"${dup(d)}>${img(p)}${label(p)}</button>`;
+const drawB=()=>{
+ belt('b1',[...by('b')],(p,i,n,d)=>wide(p,i,n,d,0));
+ belt('b2',[...by('w'),ix('m','disenounir'),ix('m','congreso')],(p,i,n,d)=>wide(p,i,n,d,3));
+ belt('bp',by('s'),(p,i,n,d)=>`<button class="card post" data-i="${i}"${dup(d)}>${img(p)}${label(p)}</button>`);
+ belt('bs',by('s'),(p,i,n,d)=>`<button class="card story" data-i="${i}"${dup(d)}>${img(p,'p')}${label(p)}</button>`);
+ belt('bv',by('m'),(p,i,n,d)=>`<button class="card vid" data-i="${i}" data-c="Play" style="width:calc(clamp(260px,30vw,420px)*${W[(n+5)%7]})"${dup(d)}>${img(p)}<b class="play">▶</b>${label(p)}</button>`);
+};
+
+/* testimonials */
+const rail=document.getElementById('rail');
+rail.innerHTML=T.map(t=>`<figure class="q"><div class="stars">★★★★★</div><p>“${t[0]}”</p><cite class="mono">${t[1]}</cite></figure>`).join('');
+const step=d=>rail.scrollBy({left:d*(rail.querySelector('.q').offsetWidth+18),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* tabs */
+const tab=k=>{['posts','stories'].forEach(x=>{document.getElementById('t-'+x).setAttribute('aria-pressed',x===k);document.getElementById('w-'+x).classList.toggle('hidden',x!==k)})};
+document.getElementById('t-posts').onclick=()=>tab('posts');
+document.getElementById('t-stories').onclick=()=>tab('stories');
+
+/* lightbox */
+const dlg=document.getElementById('dlg');let at=0;
+const show=i=>{at=(i+P.length)%P.length;const p=P[at];
+ dlg.querySelector('.lb').innerHTML=`<img src="img/full/${p.k}-${p.i}.jpg" alt="${p.t}"><div><span class="mono note">${es?p.ce:p.c}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p><div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
+ dlg.querySelector('#lp').onclick=()=>show(at-1);dlg.querySelector('#ln').onclick=()=>show(at+1);
+ if(!dlg.open)dlg.showModal()};
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)show(+c.dataset.i)});
+dlg.querySelector('.x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+
+/* hero letters */
+const h1=document.getElementById('h1');
+const split=()=>{h1.innerHTML=[...'Valentina Vélez'].map(c=>c===' '?' ':`<span>${c}</span>`).join('')};
+
+/* language */
+const setLang=v=>{es=v;document.documentElement.lang=v?'es':'en';
+ document.getElementById('l-en').setAttribute('aria-pressed',!v);document.getElementById('l-es').setAttribute('aria-pressed',v);
+ document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;e.innerHTML=v&&ES[k]?ES[k]:EN[k]});
+ drawS();drawB();split();try{localStorage.setItem('vv-lang',v?'es':'en')}catch(_){}};
+document.getElementById('l-en').onclick=()=>setLang(false);
+document.getElementById('l-es').onclick=()=>setLang(true);
+let saved='en';try{saved=localStorage.getItem('vv-lang')||'en'}catch(_){}
+setLang(saved==='es');
+
+/* cursor + glow */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const cur=document.getElementById('cur'),blob=document.getElementById('blob');
+if(fine&&!still){
+ let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;blob.style.transform=`translate(${(mx-innerWidth/2)*.5}px,${(my-innerHeight/2)*.5}px)`});
+ const run=()=>{cx+=(mx-cx)*.25;cy+=(my-cy)*.25;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(run)};run();
+ document.addEventListener('pointerover',e=>{const t=e.target.closest('.card,[data-c]');if(!t){cur.classList.remove('big');return}
+  cur.dataset.t=t.dataset.c||(es?'Ver':'View');cur.classList.add('big')});
+}
+}
+</script>
+</body>
+</html>
