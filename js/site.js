@@ -87,7 +87,7 @@ const cats=()=>{const el=$('cats');if(!el)return;
  el.innerHTML=C.filter(c=>c.k!==page).map(c=>`<a class="cat" href="${c.href}" data-c="${es?'Ver':'Open'}"><img src="${c.cover}" alt="" loading="lazy"><em class="n mono">${nOf(c.k)}</em><i>↗</i><div><h3>${es?c.es:c.en}</h3><p>${es?c.des:c.den}</p></div></a>`).join('')};
 const count=()=>{const el=$('count');if(!el)return;const n=by(page).length;
  el.textContent=page==='m'?(es?`${V.length} videos · ${n} piezas de motion graphics`:`${V.length} videos · ${n} motion graphics pieces`)
-  :page==='s'?(es?`${n} marcas`:`${n} brands`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyectos`:`${n} projects`)};
+  :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyectos`:`${n} projects`)};
 
 /* ---------- services + testimonials (home) ---------- */
 const drawS=()=>{const sg=$('sgrid');if(sg)sg.innerHTML=S.map(s=>`<div class="s"><div><h3>${es?s[1]:s[0]}</h3><p>${es?s[3]:s[2]}</p></div><div class="tools">${s[4].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')};
@@ -120,6 +120,37 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;const b=dlg.querySelector(e.key==='ArrowRight'?'#ln':e.key==='ArrowLeft'?'#lp':null);if(b)b.click()});
 dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}});
 
+/* ---------- social posts (social media page): one stacked deck per client, arrows flip through its posts ---------- */
+const gp=$('gp'),at2={};
+const logo=i=>LG.includes(i)?`<span class="lg"><img src="img/logo/${i}.png" alt=""></span>`:'';
+/* a client's posts, or its overview image while the single posts are still on the way */
+const shots=p=>SP[p.i]?[...Array(SP[p.i])].map((_,k)=>({t:`img/sp/t/${p.i}-${k+1}.jpg`,f:`img/sp/${p.i}-${k+1}.jpg`})):[{t:`img/c/s-${p.i}.jpg`,f:`img/full/s-${p.i}.jpg`,o:1}];
+const deckJ=by('s').filter(j=>SP[P[j].i]||!P[j].ns);
+const face=(d,j)=>{const p=P[j],L=shots(p),n=at2[p.i]||0,q=L[n];
+ d.querySelector('.face img').src=q.t;d.querySelector('.face img').alt=`${p.t} · ${n+1}/${L.length}`;d.querySelector('.ct').textContent=`${n+1} / ${L.length}`;
+ const nx=L[(n+1)%L.length];if(L.length>1)new Image().src=nx.t};
+const posts=()=>{if(!gp)return;
+ gp.innerHTML=deckJ.map(j=>{const p=P[j],L=shots(p);
+  return`<div class="deck${L.length>1?'':' one'}${L[0].o?' ov':''}" data-j="${j}"><div class="stack"><button class="face" data-c="${es?'Ver':'View'}" aria-label="${p.t}"><img src="${L[0].t}" alt="" loading="lazy" draggable="false"></button>${L.length>1?`<button class="ar l" aria-label="${es?'Anterior':'Previous'}">←</button><button class="ar r" aria-label="${es?'Siguiente':'Next'}">→</button>`:''}</div><p class="dcap"><b>${p.t}</b><span class="ct mono"></span></p></div>`}).join('');
+ gp.querySelectorAll('.deck').forEach(d=>face(d,+d.dataset.j))};
+if(gp){
+ const flip=(d,s)=>{const p=P[+d.dataset.j],L=shots(p);at2[p.i]=((at2[p.i]||0)+s+L.length)%L.length;
+  const f=d.querySelector('.face');f.classList.remove('in');void f.offsetWidth;f.classList.add('in');face(d,+d.dataset.j)};
+ const showQ=(j,n)=>{const p=P[j],L=shots(p),q=L[n];
+  dlg.classList.remove('vd');const lb=dlg.querySelector('.lb');lb.className='lb';
+  lb.innerHTML=`<img src="${q.f}" alt="${p.t}"><div>${logo(p.i)}<span class="mono note">${es?p.ce:p.c}${L.length>1?` · ${n+1}/${L.length}`:''}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${L.length>1?`<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div>`:''}</div>`;
+  const step=s=>{const m=(n+s+L.length)%L.length;at2[p.i]=m;const d=gp.querySelector(`.deck[data-j="${j}"]`);if(d)face(d,j);showQ(j,m)};
+  if(L.length>1){dlg.querySelector('#lp').onclick=()=>step(-1);dlg.querySelector('#ln').onclick=()=>step(1)}
+  if(!dlg.open)dlg.showModal()};
+ gp.addEventListener('click',e=>{const d=e.target.closest('.deck');if(!d)return;
+  if(e.target.closest('.ar'))return flip(d,e.target.closest('.ar').classList.contains('l')?-1:1);
+  if(e.target.closest('.face')){const p=P[+d.dataset.j];showQ(+d.dataset.j,at2[p.i]||0)}});
+ gp.addEventListener('keydown',e=>{const d=e.target.closest('.deck');if(!d||d.classList.contains('one'))return;if(e.key==='ArrowRight')flip(d,1);if(e.key==='ArrowLeft')flip(d,-1)});
+ /* swipe on touch screens */
+ let sx=null;gp.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
+ gp.addEventListener('pointerup',e=>{const d=e.target.closest('.deck');if(sx===null||!d)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40&&!d.classList.contains('one')){flip(d,dx<0?1:-1);e.preventDefault()}});
+}
+
 /* ---------- reels (home: a few, motion page: all with client filter) ---------- */
 const reels=$('reels'),chips=$('vchips');let vf='';
 const VL=home?['witshow','smday','dinner-club','ibc-dontwait'].map(v=>V.findIndex(x=>x.v===v)):V.map((_,i)=>i);
@@ -151,8 +182,8 @@ const draw=()=>{
  belt('b1','f',FEAT,0);
  grid('gb','b',by('b'));
  grid('gw','w',by('w'));
- grid('gp','s',by('s'));
- grid('gs','st',by('s'),'p');
+ posts();
+ grid('gs','st',by('s').filter(i=>!P[i].ns),'p');
  grid('gm','m',by('m'));
  cats();count();drawS();drawV();
 };
