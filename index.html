@@ -108,8 +108,10 @@ nav ul a:hover::after{scale:1}
 .tw .h2{color:#2a1d26}
 .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:clamp(32px,4vw,56px);scrollbar-width:none;text-align:start}
 .rail::-webkit-scrollbar{display:none}
-.q{flex:0 0 min(440px,86%);scroll-snap-align:start;margin:0;background:#fff7fc;border-radius:26px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px;transition:transform .3s,rotate .3s}
+.q{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;margin:0;background:#fff7fc;border-radius:26px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px;transition:transform .3s,rotate .3s}
 .q:nth-child(odd):hover{transform:translateY(-6px);rotate:-1.5deg}.q:nth-child(even):hover{transform:translateY(-6px);rotate:1.5deg}
+@media(max-width:1000px){.q{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:640px){.q{flex-basis:100%}}
 .q p{margin:0;font-size:17px;flex:1}
 .q cite{font-style:normal;font-size:12px}
 .stars{letter-spacing:3px;color:#d1489b}
