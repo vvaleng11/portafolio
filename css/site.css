@@ -213,13 +213,13 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .deck:hover .face{translate:0 -4px}
 .face.in img{animation:deal .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes deal{from{opacity:0;transform:translateX(14px) rotate(2deg)}}
-.ar{position:absolute;z-index:2;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;border:0;background:var(--ac);color:#fff;font:700 16px "Space Mono",monospace;cursor:pointer;box-shadow:0 6px 18px #0006;opacity:0;transition:opacity .25s,scale .25s}
+.ar{position:absolute;z-index:2;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;border:0;background:var(--pink);color:#2a1d26;font:700 16px "Space Mono",monospace;cursor:pointer;box-shadow:0 6px 18px #0006;opacity:0;transition:opacity .25s,scale .25s}
 .ar.l{left:-16px}.ar.r{right:-16px}
 .ar:hover{scale:1.1}
 .deck:hover .ar,.ar:focus-visible{opacity:1}
 @media(hover:none){.ar{opacity:1;width:38px;height:38px}}
 .dcap{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:22px 0 0;text-align:center}
-.dcap b{font-weight:600;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.02em;color:var(--ac)}
+.dcap b{font-weight:600;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.02em;color:var(--ink)}
 .dcap .ct{font-size:12px;color:var(--soft)}
 .lg{flex:none;display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:10px 16px;height:64px;max-width:220px}
 .lg img{max-height:44px;width:auto;object-fit:contain}

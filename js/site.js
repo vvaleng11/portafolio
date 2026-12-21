@@ -130,8 +130,8 @@ const face=(d,j)=>{const p=P[j],L=shots(p),n=at2[p.i]||0,q=L[n];
  d.querySelector('.face img').src=q.t;d.querySelector('.face img').alt=`${p.t} · ${n+1}/${L.length}`;d.querySelector('.ct').textContent=`${n+1} / ${L.length}`;
  const nx=L[(n+1)%L.length];if(L.length>1)new Image().src=nx.t};
 const posts=()=>{if(!gp)return;
- gp.innerHTML=deckJ.map(j=>{const p=P[j],L=shots(p),c=p.ac||'var(--pink)';
-  return`<div class="deck${L.length>1?'':' one'}${L[0].o?' ov':''}" data-j="${j}" style="--ac:${c}"><div class="stack"><button class="face" data-c="${es?'Ver':'View'}" aria-label="${p.t}"><img src="${L[0].t}" alt="" loading="lazy" draggable="false"></button>${L.length>1?`<button class="ar l" aria-label="${es?'Anterior':'Previous'}">←</button><button class="ar r" aria-label="${es?'Siguiente':'Next'}">→</button>`:''}</div><p class="dcap"><b>${p.t}</b><span class="ct mono"></span></p></div>`}).join('');
+ gp.innerHTML=deckJ.map(j=>{const p=P[j],L=shots(p);
+  return`<div class="deck${L.length>1?'':' one'}${L[0].o?' ov':''}" data-j="${j}"><div class="stack"><button class="face" data-c="${es?'Ver':'View'}" aria-label="${p.t}"><img src="${L[0].t}" alt="" loading="lazy" draggable="false"></button>${L.length>1?`<button class="ar l" aria-label="${es?'Anterior':'Previous'}">←</button><button class="ar r" aria-label="${es?'Siguiente':'Next'}">→</button>`:''}</div><p class="dcap"><b>${p.t}</b><span class="ct mono"></span></p></div>`}).join('');
  gp.querySelectorAll('.deck').forEach(d=>face(d,+d.dataset.j))};
 if(gp){
  const flip=(d,s)=>{const p=P[+d.dataset.j],L=shots(p);at2[p.i]=((at2[p.i]||0)+s+L.length)%L.length;
