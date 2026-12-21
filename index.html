@@ -28,9 +28,8 @@ h1,h2,h3{margin:0;line-height:1.02;font-weight:600;letter-spacing:-.045em}
 .pill:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 .note{font-size:13px;color:var(--soft);opacity:.8}
 
-/* top strip + floating nav */
-.strip{height:18px;background:var(--pink)}
-nav{position:sticky;top:14px;z-index:30;margin:-4px auto 0;width:min(900px,calc(100% - 24px));display:flex;align-items:center;gap:clamp(10px,2vw,26px);padding:10px 10px 10px 22px;border:1px solid #ffffff2a;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px)}
+/* floating nav */
+nav{position:sticky;top:14px;z-index:30;margin:14px auto 0;width:min(900px,calc(100% - 24px));display:flex;align-items:center;gap:clamp(10px,2vw,26px);padding:10px 10px 10px 22px;border:1px solid #ffffff2a;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px)}
 .logo{text-decoration:none;line-height:1;display:flex;flex-direction:column}
 .logo b{font:400 28px "Pinyon Script",cursive;color:var(--ink)}
 .logo small{font:700 8px "Space Mono",monospace;color:var(--soft);letter-spacing:.06em;margin-top:-2px}
@@ -152,7 +151,6 @@ dialog[open]{animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
 </head>
 <body>
 <div class="cur" id="cur" data-t="View"></div>
-<div class="strip"></div>
 <nav>
   <a class="logo" href="#top"><b>Valentina</b><small>GRAPHIC DESIGNER</small></a>
   <ul class="mono">
