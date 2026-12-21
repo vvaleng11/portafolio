@@ -27,8 +27,8 @@ document.body.insertAdjacentHTML('afterbegin',`<div class="cur" id="cur" data-t=
 <nav id="nav">
   <a class="logo" href="index.html"><b>Valentina</b><small>GRAPHIC DESIGNER</small></a>
   <ul class="mono" id="menu">
-    ${C.map(c=>`<li><a href="${c.href}" data-k="n${c.k}"${page===c.k?' aria-current="page"':''}>${c.en}</a></li>`).join('')}
     <li><a href="${at_('#about')}" data-k="n4">About</a></li>
+    ${C.map(c=>`<li><a href="${c.href}" data-k="n${c.k}"${page===c.k?' aria-current="page"':''}>${c.en}</a></li>`).join('')}
     <li class="mob"><a href="#contact" data-k="n5">Let's talk</a></li>
   </ul>
   <div class="lang" role="group" aria-label="Language">${LANGS.map(([id,t])=>`<button id="${id}" aria-pressed="false">${t}</button>`).join('')}</div>
