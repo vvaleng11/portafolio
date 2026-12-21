@@ -120,31 +120,35 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;const b=dlg.querySelector(e.key==='ArrowRight'?'#ln':e.key==='ArrowLeft'?'#lp':null);if(b)b.click()});
 dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}});
 
-/* ---------- social posts (social media page): one tile per post, filter by client ---------- */
-const gp=$('gp'),pchips=$('pchips'),phead=$('phead');let pf='',PQ=[];
+/* ---------- social posts (social media page): one stacked deck per client, arrows flip through its posts ---------- */
+const gp=$('gp'),at2={};
 const logo=i=>LG.includes(i)?`<span class="lg"><img src="img/logo/${i}.png" alt=""></span>`:'';
-/* posts in view: one client's, or all of them dealt round-robin so brands mix across the grid */
-const plist=()=>{const ks=PQ.map((_,k)=>k);if(pf)return ks.filter(k=>P[PQ[k].j].i===pf);
- const g={};ks.forEach(k=>(g[PQ[k].j]=g[PQ[k].j]||[]).push(k));const L=Object.values(g),out=[];
- for(let r=0;out.length<ks.length;r++)L.forEach(l=>{if(l[r]!==undefined)out.push(l[r])});return out};
+/* a client's posts, or its overview image while the single posts are still on the way */
+const shots=p=>SP[p.i]?[...Array(SP[p.i])].map((_,k)=>({t:`img/sp/t/${p.i}-${k+1}.jpg`,f:`img/sp/${p.i}-${k+1}.jpg`})):[{t:`img/c/s-${p.i}.jpg`,f:`img/full/s-${p.i}.jpg`,o:1}];
+const deckJ=by('s').filter(j=>SP[P[j].i]||!P[j].ns);
+const face=(d,j)=>{const p=P[j],L=shots(p),n=at2[p.i]||0,q=L[n];
+ d.querySelector('.face img').src=q.t;d.querySelector('.face img').alt=`${p.t} · ${n+1}/${L.length}`;d.querySelector('.ct').textContent=`${n+1} / ${L.length}`;
+ const nx=L[(n+1)%L.length];if(L.length>1)new Image().src=nx.t};
 const posts=()=>{if(!gp)return;
- /* every client's individual posts, or its overview image while the posts are still on the way */
- PQ=by('s').flatMap(j=>{const p=P[j],n=SP[p.i];return n?[...Array(n)].map((_,k)=>({j,t:`img/sp/t/${p.i}-${k+1}.jpg`,f:`img/sp/${p.i}-${k+1}.jpg`,n:k+1,of:n})):p.ns?[]:[{j,t:`img/c/s-${p.i}.jpg`,f:`img/full/s-${p.i}.jpg`,n:1,of:1}]});
- const show=plist();
- gp.innerHTML=show.map(k=>{const q=PQ[k],p=P[q.j];return`<button class="tile" data-q="${k}" data-c="${es?'Ver':'View'}"><span class="im"><img src="${q.t}" alt="${p.t}${q.of>1?' · post '+q.n:''}" loading="lazy" draggable="false"></span><span class="cap"><b>${p.t}</b><small>${p.h}</small></span></button>`}).join('');
- if(pchips)pchips.innerHTML=['',...by('s').map(j=>P[j].i)].map(i=>`<button data-f="${i}" aria-pressed="${i===pf}">${i?P[ix('s',i)].t:(es?'Todas':'All')}</button>`).join('');
- if(phead){const p=pf&&P[ix('s',pf)];phead.classList.toggle('hidden',!p);
-  if(p)phead.innerHTML=`${logo(p.i)}<div><h3>${p.t}</h3><p>${es?p.de:p.d}</p><small class="mono note">${p.h}</small></div>`}
-};
+ gp.innerHTML=deckJ.map(j=>{const p=P[j],L=shots(p),c=p.ac||'var(--pink)';
+  return`<div class="deck${L.length>1?'':' one'}${L[0].o?' ov':''}" data-j="${j}" style="--ac:${c}"><div class="stack"><button class="face" data-c="${es?'Ver':'View'}" aria-label="${p.t}"><img src="${L[0].t}" alt="" loading="lazy" draggable="false"></button>${L.length>1?`<button class="ar l" aria-label="${es?'Anterior':'Previous'}">←</button><button class="ar r" aria-label="${es?'Siguiente':'Next'}">→</button>`:''}</div><p class="dcap"><b>${p.t}</b><span class="ct mono"></span></p></div>`}).join('');
+ gp.querySelectorAll('.deck').forEach(d=>face(d,+d.dataset.j))};
 if(gp){
- pchips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pf=b.dataset.f;posts()});
- const showQ=k=>{const list=plist();const pos=list.indexOf(k);const q=PQ[k],p=P[q.j];
+ const flip=(d,s)=>{const p=P[+d.dataset.j],L=shots(p);at2[p.i]=((at2[p.i]||0)+s+L.length)%L.length;
+  const f=d.querySelector('.face');f.classList.remove('in');void f.offsetWidth;f.classList.add('in');face(d,+d.dataset.j)};
+ const showQ=(j,n)=>{const p=P[j],L=shots(p),q=L[n];
   dlg.classList.remove('vd');const lb=dlg.querySelector('.lb');lb.className='lb';
-  lb.innerHTML=`<img src="${q.f}" alt="${p.t}"><div>${logo(p.i)}<span class="mono note">${es?p.ce:p.c}${q.of>1?` · ${q.n}/${q.of}`:''}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p><div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
-  const step=d=>showQ(list[(pos+d+list.length)%list.length]);
-  dlg.querySelector('#lp').onclick=()=>step(-1);dlg.querySelector('#ln').onclick=()=>step(1);
+  lb.innerHTML=`<img src="${q.f}" alt="${p.t}"><div>${logo(p.i)}<span class="mono note">${es?p.ce:p.c}${L.length>1?` · ${n+1}/${L.length}`:''}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${L.length>1?`<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div>`:''}</div>`;
+  const step=s=>{const m=(n+s+L.length)%L.length;at2[p.i]=m;const d=gp.querySelector(`.deck[data-j="${j}"]`);if(d)face(d,j);showQ(j,m)};
+  if(L.length>1){dlg.querySelector('#lp').onclick=()=>step(-1);dlg.querySelector('#ln').onclick=()=>step(1)}
   if(!dlg.open)dlg.showModal()};
- gp.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)showQ(+t.dataset.q)});
+ gp.addEventListener('click',e=>{const d=e.target.closest('.deck');if(!d)return;
+  if(e.target.closest('.ar'))return flip(d,e.target.closest('.ar').classList.contains('l')?-1:1);
+  if(e.target.closest('.face')){const p=P[+d.dataset.j];showQ(+d.dataset.j,at2[p.i]||0)}});
+ gp.addEventListener('keydown',e=>{const d=e.target.closest('.deck');if(!d||d.classList.contains('one'))return;if(e.key==='ArrowRight')flip(d,1);if(e.key==='ArrowLeft')flip(d,-1)});
+ /* swipe on touch screens */
+ let sx=null;gp.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
+ gp.addEventListener('pointerup',e=>{const d=e.target.closest('.deck');if(sx===null||!d)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40&&!d.classList.contains('one')){flip(d,dx<0?1:-1);e.preventDefault()}});
 }
 
 /* ---------- reels (home: a few, motion page: all with client filter) ---------- */
