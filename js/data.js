@@ -78,9 +78,9 @@ const T=[
  ['It has been absolutely amazing working with Valentina! She is incredibly talented, consistently producing outstanding graphic design work. Her creativity with social media imagery always impresses me. She communicates clearly, delivers fast revisions, and is extremely reliable and professional.','Canva graphic designer']
 ];
 const C=[
- {k:'b',href:'branding.html',en:'Branding',es:'Branding',cover:'img/c/b-epicurean.jpg',den:'Logos, palettes and brand systems',des:'Logos, paletas y sistemas de marca'},
+ {k:'b',href:'branding.html',en:'Brand identity',es:'Identidad de marca',cover:'img/c/b-epicurean.jpg',den:'Logos, palettes and brand systems',des:'Logos, paletas y sistemas de marca'},
  {k:'s',href:'social-media.html',en:'Social media',es:'Redes sociales',cover:'img/c/s-fimm.jpg',den:'Posts, carousels and stories',des:'Posts, carruseles e historias'},
- {k:'w',href:'web.html',en:'Web',es:'Web',cover:'img/c/w-artico.jpg',den:'Websites and landing pages',des:'Sitios web y landing pages'},
- {k:'m',href:'motion.html',en:'Motion',es:'Motion',cover:'img/v/smday.jpg',den:'Reels, intros and animation',des:'Reels, intros y animación'},
- {k:'e',href:'editorial.html',en:'Editorial',es:'Editorial',cover:'img/c/e-rios.jpg',den:'Books, magazines and print pieces',des:'Libros, revistas y piezas impresas'}
+ {k:'w',href:'web.html',en:'Web design',es:'Diseño web',cover:'img/c/w-artico.jpg',den:'Websites and landing pages',des:'Sitios web y landing pages'},
+ {k:'m',href:'motion.html',en:'Motion media',es:'Motion media',cover:'img/v/smday.jpg',den:'Reels, intros and animation',des:'Reels, intros y animación'},
+ {k:'e',href:'editorial.html',en:'Editorial & print',es:'Editorial e impresos',cover:'img/c/e-rios.jpg',den:'Books, magazines and print pieces',des:'Libros, revistas y piezas impresas'}
 ];

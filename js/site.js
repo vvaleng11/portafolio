@@ -5,7 +5,7 @@ const page=document.body.dataset.page||'home';
 const home=page==='home';
 const at_=h=>home?h:'index.html'+h;
 const ES={
- nb:'Branding',ns:'Redes sociales',nw:'Web',nm:'Motion',ne:'Editorial',n4:'Sobre mí',n5:'Hablemos',
+ nb:'Identidad de marca',ns:'Redes sociales',nw:'Diseño web',nm:'Motion media',ne:'Editorial e impresos',n4:'Sobre mí',n5:'Hablemos',
  h0:'diseñadora gráfica',h1:'una idea aparece,',h2:'toma forma,',h3:'evoluciona',h4:'y se convierte en marca.',h5:'Marca · Redes · Web · Motion — Trabajo para todo el mundo',
  ab:'Soy Valentina, diseñadora gráfica con <b>más de 3 años</b> ayudando a marcas a verse coherentes en todos lados, del logo al feed de Instagram y al sitio web. Primero escucho, pregunto lo necesario y entrego <b>archivos listos para usar</b>, casi siempre antes de la fecha.',
  sv:'Servicios',svs:'Desde un primer logo hasta una campaña completa, todo listo para usar.',
@@ -15,7 +15,7 @@ const ES={
  tt:'Lo que dicen',c1:'¿Tienes una idea?',c2:'hagámosla realidad',c3:'Hablemos',
  loc:'Diseñadora gráfica · Trabajo remoto para todo el mundo',f1:'Escríbeme',fn:'Email, WhatsApp, Behance y LinkedIn son temporales hasta que compartas tus enlaces. © 2026 Valentina Vélez',
  home:'← Inicio',oc:'Otras categorías',
- bs:'identidad de marca',bd:'Logos, paletas, tipografía y manuales para marcas que se reconocen en todas partes.',
+ bs:'marcas que se recuerdan',bd:'Logos, paletas, tipografía y manuales para marcas que se reconocen en todas partes.',
  ss:'contenido que frena el scroll',sd:'Posts, carruseles e historias para marcas en Estados Unidos y Latinoamérica.',tp:'Publicaciones',ts:'Historias',
  eds:'diseño para imprimir',edd:'Libros, revistas, brochures y piezas listas para imprenta.',ws:'sitios que convierten',wd:'Sitios web claros y pensados para el celular, del diseño al desarrollo.',
  ms:'marcas en movimiento',md:'Reels, intros, audiogramas y motion graphics para redes y eventos.',mg:'Motion graphics'
