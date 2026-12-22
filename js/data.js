@@ -57,12 +57,13 @@ const V=[
  {v:'dinner-friendship',t:'Dinner Twine',c:'Brand story reel',ce:'Reel de marca',d:'Short reel introducing a dinner club community.',de:'Reel corto que presenta una comunidad de clubes de cena.',h:'@dinnertwine',l:'0:13'},
  {v:'ibc-commitment',t:'IBC Network',c:'Testimonial reel',ce:'Reel testimonial',d:'Edited testimonial with animated captions for a breast cancer foundation.',de:'Testimonio editado con subtítulos animados para una fundación contra el cáncer de mama.',h:'@talkibc',l:'0:07'}
 ];
+/* services: name, name ES, text, text ES, tools, page, picture (shown on the "Explore my work" cards) */
 const S=[
- ['Brand identity','Identidad de marca','Logos, palettes, type and guidelines that make a brand recognizable.','Logos, paletas, tipografía y manual para que tu marca se reconozca.',['Illustrator','Photoshop']],
- ['Social media','Redes sociales','Posts, carousels, stories and reels that stop the scroll.','Posts, carruseles, historias y reels que frenan el scroll.',['Canva','Illustrator','Photoshop']],
- ['Web design','Diseño web','Clear, mobile-first websites and clickable prototypes.','Sitios web claros, pensados para el celular, y prototipos.',['WordPress','Figma','XD']],
- ['Motion media','Motion media','Animated intros, logo reveals and illustrated videos.','Intros animadas, animación de logos y videos ilustrados.',['After Effects','Illustrator']],
- ['Editorial & print','Editorial e impresos','Brochures, catalogs and ads ready for print.','Brochures, catálogos y piezas listas para imprimir.',['InDesign','Illustrator','Photoshop']]
+ ['Brand identity','Identidad de marca','Logos, palettes, type and guidelines that make a brand recognizable.','Logos, paletas, tipografía y manual para que tu marca se reconozca.',['Illustrator','Photoshop'],'branding.html','img/c/b-camp.jpg'],
+ ['Social media','Redes sociales','Posts, carousels, stories and reels that stop the scroll.','Posts, carruseles, historias y reels que frenan el scroll.',['Canva','Illustrator','Photoshop'],'social-media.html','img/c/p-fimm.jpg'],
+ ['Web design','Diseño web','Clear, mobile-first websites and clickable prototypes.','Sitios web claros, pensados para el celular, y prototipos.',['WordPress','Figma','XD'],'web.html','img/c/w-artico.jpg'],
+ ['Motion media','Motion media','Animated intros, logo reveals and illustrated videos.','Intros animadas, animación de logos y videos ilustrados.',['After Effects','Illustrator'],'motion.html','img/v/smday.jpg'],
+ ['Editorial & print','Editorial e impresos','Brochures, catalogs and ads ready for print.','Brochures, catálogos y piezas listas para imprimir.',['InDesign','Illustrator','Photoshop'],'','img/c/b-visualmente.jpg']
 ];
 const T=[
  ['She is very professional, takes the time to ask, to listen, and to do a great job! I can not be happier with the final result! 100% recommended.','Animation intro creator for YouTube'],

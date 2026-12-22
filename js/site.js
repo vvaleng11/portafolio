@@ -90,7 +90,10 @@ const count=()=>{const el=$('count');if(!el)return;const n=by(page).length;
   :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyectos`:`${n} projects`)};
 
 /* ---------- services + testimonials (home) ---------- */
-const drawS=()=>{const sg=$('sgrid');if(sg)sg.innerHTML=S.map(s=>`<div class="s"><div><h3>${es?s[1]:s[0]}</h3><p>${es?s[3]:s[2]}</p></div><div class="tools">${s[4].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')};
+const AB={Illustrator:'Ai',Photoshop:'Ps',InDesign:'Id','After Effects':'Ae',XD:'Xd',Figma:'Fig',Canva:'Cv',WordPress:'WP'};
+const drawS=()=>{const sg=$('sgrid');if(!sg)return;
+ sg.innerHTML=S.map((s,n)=>{const tag=s[5]?'a':'div',href=s[5]?` href="${s[5]}" data-c="${es?'Ver':'Open'}"`:'';
+  return`<${tag} class="xc${s[5]?'':' nolink'}"${href}><span class="blk"><img src="${s[6]}" alt="" loading="lazy"><b>${n+1}</b></span><h3 class="mono">/${es?s[1]:s[0]}</h3><p>${es?s[3]:s[2]}</p><span class="tl">${s[4].map(t=>`<i title="${t}">${AB[t]||t}</i>`).join('')}</span></${tag}>`}).join('')};
 const rail=$('rail');
 if(rail){
  rail.innerHTML=T.map(t=>`<figure class="q"><div class="stars">★★★★★</div><p>“${t[0]}”</p><cite class="mono">${t[1]}</cite></figure>`).join('');
