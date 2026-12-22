@@ -45,7 +45,6 @@ document.body.insertAdjacentHTML('beforeend',`<section class="band cta center" i
     <ul class="mono">
       <li><a href="#contact" data-k="f1">Write to me</a></li>
       <li><a href="#contact">WhatsApp</a></li>
-      <li><a href="https://www.instagram.com/valentinavelezg/">Instagram</a></li>
       <li><a href="#contact">Behance</a></li>
       <li><a href="#contact">LinkedIn</a></li>
     </ul>
