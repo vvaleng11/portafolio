@@ -176,6 +176,12 @@ if(reels){
  reels.addEventListener('click',e=>{const r=e.target.closest('.reel');if(r)showV(+r.dataset.v)});
 }
 
+/* ---------- client ticker (home) ---------- */
+const tk=$('tk');
+if(tk){const names=[...new Set([...P.map(p=>p.t),...V.map(v=>v.t)])].filter(t=>t!=='Personal brand');
+ const row=d=>names.map(t=>`<span${d?' aria-hidden="true"':''}>${t}</span><i aria-hidden="true">v</i>`).join('');
+ tk.innerHTML=row(0)+row(1)}
+
 /* ---------- draw everything for the current page ---------- */
 const FEAT=[['b','epicurean'],['w','artico'],['s','fimm'],['b','symposium'],['m','letras'],['s','lisabeth'],['w','cafestival'],['b','latidos'],['s','honestly']].map(([k,i])=>ix(k,i));
 const draw=()=>{
