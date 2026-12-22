@@ -25,7 +25,7 @@ const LANGS=[['l-en','EN'],['l-es','ES']];
 /* ---------- shared chrome: cursor, menu, contact, footer, lightbox ---------- */
 document.body.insertAdjacentHTML('afterbegin',`<div class="cur" id="cur" data-t="View"></div>
 <nav id="nav">
-  <a class="logo" href="index.html"><b>Valentina</b><small>GRAPHIC DESIGNER</small></a>
+  <a class="logo" href="index.html"><b>Valentina</b></a>
   <ul class="mono" id="menu">
     <li><a href="${at_('#about')}" data-k="n4">About</a></li>
     ${C.map(c=>`<li><a href="${c.href}" data-k="n${c.k}"${page===c.k?' aria-current="page"':''}>${c.en}</a></li>`).join('')}
