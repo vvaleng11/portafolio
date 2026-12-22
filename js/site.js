@@ -27,7 +27,6 @@ document.body.insertAdjacentHTML('afterbegin',`<div class="cur" id="cur" data-t=
 <nav id="nav">
   <a class="logo" href="index.html"><b>Valentina</b></a>
   <ul class="mono" id="menu">
-    <li><a href="${at_('#about')}" data-k="n4">About</a></li>
     ${C.map(c=>`<li><a href="${c.href}" data-k="n${c.k}"${page===c.k?' aria-current="page"':''}>${c.en}</a></li>`).join('')}
     <li class="mob"><a href="#contact" data-k="n5">Let's talk</a></li>
   </ul>
@@ -79,7 +78,7 @@ const belt=(id,g,idx,o)=>{const el=$(id);if(!el)return;G[g]=idx;
 
 /* ---------- grids (category pages) ---------- */
 const grid=(id,g,idx,pre)=>{const el=$(id);if(!el)return;G[g]=idx;
- el.innerHTML=idx.map(i=>{const p=P[i];return`<button class="tile" data-i="${i}" data-g="${g}"><span class="im">${img(p,pre)}</span><span class="cap"><b>${p.t}</b><small>${p.h||(es?p.ce:p.c)}</small></span></button>`}).join('')};
+ el.innerHTML=idx.map(i=>{const p=P[i];return`<button class="tile" data-i="${i}" data-g="${g}"><span class="im">${p.v?`<video src="videos/${p.v}.mp4" poster="img/c/${p.k}-${p.i}.jpg" muted loop autoplay playsinline aria-label="${p.t}"></video>`:img(p,pre)}</span><span class="cap"><b>${p.t}</b><small>${p.h||(es?p.ce:p.c)}</small></span></button>`}).join('')};
 
 /* ---------- category tiles ---------- */
 const nOf=k=>k==='m'?V.length+by('m').length:by(k).length;
@@ -113,7 +112,7 @@ const dlg=$('dlg');let at=0,grp='';
 const show=(i,g)=>{grp=g||grp;const list=G[grp]||P.map((_,j)=>j);const pos=((list.indexOf(i)%list.length)+list.length)%list.length;at=list[pos];const p=P[at];
  dlg.classList.remove('vd');const lb=dlg.querySelector('.lb');lb.className='lb';
  const c=cat(p.k),go=c&&c.k!==page?`<a class="go mono" href="${c.href}">${es?'Ver todo '+c.es:'See all '+c.en} →</a>`:'';
- lb.innerHTML=`<img src="img/full/${p.k}-${p.i}.jpg" alt="${p.t}"><div><span class="mono note">${es?p.ce:p.c}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${go}<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
+ lb.innerHTML=`${p.v?`<video src="videos/${p.v}.mp4" poster="img/full/${p.k}-${p.i}.jpg" controls autoplay muted loop playsinline aria-label="${p.t}"></video>`:`<img src="img/full/${p.k}-${p.i}.jpg" alt="${p.t}">`}<div><span class="mono note">${es?p.ce:p.c}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${go}<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
  const step=d=>show(list[(pos+d+list.length)%list.length]);
  dlg.querySelector('#lp').onclick=()=>step(-1);dlg.querySelector('#ln').onclick=()=>step(1);
  if(!dlg.open)dlg.showModal()};

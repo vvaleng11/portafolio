@@ -19,6 +19,10 @@ const P=[
  {k:'w',i:'birds',t:'Colombian Birds',c:'Web design',ce:'Diseño web',d:'Website design and development for a coffee event.',de:'Diseño y desarrollo web para un evento de café.',h:'@colombianbirds'},
  {k:'w',i:'latidos',t:'Latidos de Familia',c:'Web design',ce:'Diseño web',d:'Website design and development for an interactive family album.',de:'Diseño y desarrollo web para un álbum familiar interactivo.',h:'@latidosdefamilia'},
  /* editorial */
+ {k:'e',i:'stratcom',t:'Stratcom',c:'Event print design',ce:'Impresos para evento',d:'Backing and photo booth wrap for Stratcom, a strategic communication congress by the Faculty of Communication, Universidad de Medellín.',de:'Backing y forrado de cabina de fotos para Stratcom, congreso de comunicación estratégica de la Facultad de Comunicación, Universidad de Medellín.',h:'Universidad de Medellín'},
+ {k:'e',i:'stratcom-backing',t:'Stratcom · Backing',c:'Event backdrop',ce:'Backing para evento',d:'Printed backdrop for the Stratcom congress.',de:'Backing impreso para el congreso Stratcom.',h:'Universidad de Medellín'},
+ {k:'e',i:'stratcom-cabina',t:'Stratcom · Photo booth',c:'Photo booth wrap',ce:'Forrado de cabina',d:'Photo booth wrap with sponsor logos for the Stratcom congress.',de:'Forrado de la cabina de fotos con los logos de patrocinadores para el congreso Stratcom.',h:'Universidad de Medellín'},
+ {k:'e',i:'stratcom-giro',v:'e-stratcom-giro',t:'Stratcom · Photo booth 360°',c:'3D mockup',ce:'Mockup 3D',d:'Rotating 3D view of the Stratcom photo booth.',de:'Vista 3D en giro de la cabina de fotos de Stratcom.',h:'Universidad de Medellín'},
  {k:'e',i:'rios',t:'Los ríos de la memoria',c:'Editorial design',ce:'Diseño editorial',d:'Editorial design for an illustrated book: cover and interior pages.',de:'Diseño editorial para un libro ilustrado: portada y páginas interiores.',h:''},
  /* motion */
  {k:'m',i:'letras',t:'Letras sin Hogar',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a live writing project.',de:'Motion graphics para un proyecto de escritura en vivo.',h:'@letrasinhogar'},
