@@ -5,7 +5,7 @@ const page=document.body.dataset.page||'home';
 const home=page==='home';
 const at_=h=>home?h:'index.html'+h;
 const ES={
- nb:'Branding',ns:'Redes sociales',nw:'Web',nm:'Motion',n4:'Sobre mí',n5:'Hablemos',
+ nb:'Branding',ns:'Redes sociales',nw:'Web',nm:'Motion',ne:'Editorial',n4:'Sobre mí',n5:'Hablemos',
  h0:'diseñadora gráfica',h1:'una idea aparece,',h2:'toma forma,',h3:'evoluciona',h4:'y se convierte en marca.',h5:'Marca · Redes · Web · Motion — Trabajo para todo el mundo',
  ab:'Soy Valentina, diseñadora gráfica con <b>más de 3 años</b> ayudando a marcas a verse coherentes en todos lados, del logo al feed de Instagram y al sitio web. Primero escucho, pregunto lo necesario y entrego <b>archivos listos para usar</b>, casi siempre antes de la fecha.',
  sv:'Servicios',svs:'Desde un primer logo hasta una campaña completa, todo listo para usar.',
@@ -17,7 +17,7 @@ const ES={
  home:'← Inicio',oc:'Otras categorías',
  bs:'identidad de marca',bd:'Logos, paletas, tipografía y manuales para marcas que se reconocen en todas partes.',
  ss:'contenido que frena el scroll',sd:'Posts, carruseles e historias para marcas en Estados Unidos y Latinoamérica.',tp:'Publicaciones',ts:'Historias',
- ws:'sitios que convierten',wd:'Sitios web claros y pensados para el celular, del diseño al desarrollo.',
+ eds:'diseño para imprimir',edd:'Libros, revistas, brochures y piezas listas para imprenta.',ws:'sitios que convierten',wd:'Sitios web claros y pensados para el celular, del diseño al desarrollo.',
  ms:'marcas en movimiento',md:'Reels, intros, audiogramas y motion graphics para redes y eventos.',mg:'Motion graphics'
 };
 const LANGS=[['l-en','EN'],['l-es','ES']];
@@ -87,7 +87,7 @@ const cats=()=>{const el=$('cats');if(!el)return;
  el.innerHTML=C.filter(c=>c.k!==page).map(c=>`<a class="cat" href="${c.href}" data-c="${es?'Ver':'Open'}"><img src="${c.cover}" alt="" loading="lazy"><em class="n mono">${nOf(c.k)}</em><i>↗</i><div><h3>${es?c.es:c.en}</h3><p>${es?c.des:c.den}</p></div></a>`).join('')};
 const count=()=>{const el=$('count');if(!el)return;const n=by(page).length;
  el.textContent=page==='m'?(es?`${V.length} videos · ${n} piezas de motion graphics`:`${V.length} videos · ${n} motion graphics pieces`)
-  :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyectos`:`${n} projects`)};
+  :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyecto${n===1?'':'s'}`:`${n} project${n===1?'':'s'}`)};
 
 /* ---------- services + testimonials (home) ---------- */
 const AB={Illustrator:'Ai',Photoshop:'Ps',InDesign:'Id','After Effects':'Ae',XD:'Xd',Figma:'Fig',Canva:'Cv',WordPress:'WP'};
@@ -191,6 +191,7 @@ const draw=()=>{
  belt('b1','f',FEAT,0);
  grid('gb','b',by('b'));
  grid('gw','w',by('w'));
+ grid('ge','e',by('e'));
  posts();
  grid('gs','st',by('s').filter(i=>!P[i].ns),'p');
  grid('gm','m',by('m'));

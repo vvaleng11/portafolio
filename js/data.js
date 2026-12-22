@@ -18,6 +18,8 @@ const P=[
  {k:'w',i:'cafestival',t:'Cafestival',c:'Web design',ce:'Diseño web',d:'Website design and development for a Colombian coffee festival.',de:'Diseño y desarrollo web para un festival de café colombiano.',h:'@cafestival_'},
  {k:'w',i:'birds',t:'Colombian Birds',c:'Web design',ce:'Diseño web',d:'Website design and development for a coffee event.',de:'Diseño y desarrollo web para un evento de café.',h:'@colombianbirds'},
  {k:'w',i:'latidos',t:'Latidos de Familia',c:'Web design',ce:'Diseño web',d:'Website design and development for an interactive family album.',de:'Diseño y desarrollo web para un álbum familiar interactivo.',h:'@latidosdefamilia'},
+ /* editorial */
+ {k:'e',i:'rios',t:'Los ríos de la memoria',c:'Editorial design',ce:'Diseño editorial',d:'Editorial design for an illustrated book: cover and interior pages.',de:'Diseño editorial para un libro ilustrado: portada y páginas interiores.',h:''},
  /* motion */
  {k:'m',i:'letras',t:'Letras sin Hogar',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a live writing project.',de:'Motion graphics para un proyecto de escritura en vivo.',h:'@letrasinhogar'},
  {k:'m',i:'congreso',t:'Congreso de Comunicación',c:'Motion graphics',ce:'Motion graphics',d:'Motion graphics for a communication conference.',de:'Motion graphics para un congreso de comunicación.',h:'@congresodec_'},
@@ -63,7 +65,7 @@ const S=[
  ['Social media','Redes sociales','Posts, carousels, stories and reels that stop the scroll.','Posts, carruseles, historias y reels que frenan el scroll.',['Canva','Illustrator','Photoshop'],'social-media.html','img/x/2-social.webp'],
  ['Web design','Diseño web','Clear, mobile-first websites and clickable prototypes.','Sitios web claros, pensados para el celular, y prototipos.',['WordPress','Figma','XD'],'web.html','img/x/3-web.webp'],
  ['Motion media','Motion media','Animated intros, logo reveals and illustrated videos.','Intros animadas, animación de logos y videos ilustrados.',['After Effects','Illustrator'],'motion.html','img/x/4-motion.webp'],
- ['Editorial & print','Editorial e impresos','Brochures, catalogs and ads ready for print.','Brochures, catálogos y piezas listas para imprimir.',['InDesign','Illustrator','Photoshop'],'','img/x/5-editorial.webp']
+ ['Editorial & print','Editorial e impresos','Brochures, catalogs and ads ready for print.','Brochures, catálogos y piezas listas para imprimir.',['InDesign','Illustrator','Photoshop'],'editorial.html','img/x/5-editorial.webp']
 ];
 const T=[
  ['She is very professional, takes the time to ask, to listen, and to do a great job! I can not be happier with the final result! 100% recommended.','Animation intro creator for YouTube'],
@@ -75,5 +77,6 @@ const C=[
  {k:'b',href:'branding.html',en:'Branding',es:'Branding',cover:'img/c/b-epicurean.jpg',den:'Logos, palettes and brand systems',des:'Logos, paletas y sistemas de marca'},
  {k:'s',href:'social-media.html',en:'Social media',es:'Redes sociales',cover:'img/c/s-fimm.jpg',den:'Posts, carousels and stories',des:'Posts, carruseles e historias'},
  {k:'w',href:'web.html',en:'Web',es:'Web',cover:'img/c/w-artico.jpg',den:'Websites and landing pages',des:'Sitios web y landing pages'},
- {k:'m',href:'motion.html',en:'Motion',es:'Motion',cover:'img/v/smday.jpg',den:'Reels, intros and animation',des:'Reels, intros y animación'}
+ {k:'m',href:'motion.html',en:'Motion',es:'Motion',cover:'img/v/smday.jpg',den:'Reels, intros and animation',des:'Reels, intros y animación'},
+ {k:'e',href:'editorial.html',en:'Editorial',es:'Editorial',cover:'img/c/e-rios.jpg',den:'Books, magazines and print pieces',des:'Libros, revistas y piezas impresas'}
 ];
