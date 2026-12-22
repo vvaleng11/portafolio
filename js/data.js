@@ -28,22 +28,22 @@ const P=[
  {k:'s',i:'aireserv',t:'Aire Serv',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a residential and commercial HVAC company.',de:'Posts y reels para una empresa de climatización.',h:'@aireserv'},
  {k:'s',i:'frunch',t:'Frunch',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a healthy snacks brand.',de:'Posts e historias para una marca de snacks saludables.',h:'@frunchfoods'},
  {k:'s',i:'cafestival',t:'Cafestival',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a coffee festival.',de:'Posts e historias para un festival de café.',h:'@cafestival'},
+ {k:'s',i:'honestly',t:'Honestly Texas Rice',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a rice brand in Texas.',de:'Posts y reels para una marca de arroz en Texas.',h:'@honestlytexasrice'},
+ {k:'s',i:'epicurean',t:'Epicurean',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a gastronomy and real estate project.',de:'Posts e historias para un proyecto gastronómico e inmobiliario.',h:'@epicurean'},
+ {k:'s',i:'construnetwork',t:'Construnetwork',c:'Social media',ce:'Redes sociales',d:'Posts and stories for annual golf events in the Dominican Republic.',de:'Posts e historias para eventos de golf en República Dominicana.',h:'@construnetwork'},
  {k:'s',i:'raleigh',t:'Diocese of Raleigh',c:'Social media',ce:'Redes sociales',d:'Seasonal posts for a Catholic diocese.',de:'Posts de temporada para una diócesis católica.',h:'dorcontent.com'},
  {k:'s',i:'appsedation',t:'AAP Sedation',c:'Social media',ce:'Redes sociales',d:'Posts for a team of anesthesia specialists.',de:'Posts para un equipo de especialistas en anestesia.',h:'@appsedation'},
  {k:'s',i:'bowser',ns:1,t:'Bowser Insurance',c:'Social media',ce:'Redes sociales',d:'Posts for an insurance and employee benefits agency.',de:'Posts para una agencia de seguros y beneficios para empleados.',h:'bowserinsurance.net'},
  {k:'s',i:'fimm',t:'FIMM Agency',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a digital marketing agency.',de:'Posts y reels para una agencia de marketing digital.',h:'@fimmagency'},
- {k:'s',i:'honestly',t:'Honestly Texas Rice',c:'Social media',ce:'Redes sociales',d:'Posts and reels for a rice brand in Texas.',de:'Posts y reels para una marca de arroz en Texas.',h:'@honestlytexasrice'},
- {k:'s',i:'epicurean',t:'Epicurean',c:'Social media',ce:'Redes sociales',d:'Posts and stories for a gastronomy and real estate project.',de:'Posts e historias para un proyecto gastronómico e inmobiliario.',h:'@epicurean'},
  {k:'s',i:'drpanta',t:'Dr. Panta',c:'Social media',ce:'Redes sociales',d:'Posts for a doctor’s digital marketing event.',de:'Posts para el evento de marketing digital de una doctora.',h:'@doctorpanta'},
  {k:'s',i:'abwa',t:'ABWA',c:'Social media',ce:'Redes sociales',d:'Posts and reels for the American Business Women’s Association.',de:'Posts y reels para la American Business Women’s Association.',h:'@americanbusinesswomensassn'},
  {k:'s',i:'emailand',t:'Emailand',c:'Social media',ce:'Redes sociales',d:'Instagram and LinkedIn content for an email marketing studio.',de:'Contenido de Instagram y LinkedIn para un estudio de email marketing.',h:'@emailand'},
- {k:'s',i:'wok',t:'123 Wok',c:'Social media',ce:'Redes sociales',d:'Posts and stories for an Asian cuisine restaurant.',de:'Posts e historias para un restaurante de cocina asiática.',h:'@123wok'},
- {k:'s',i:'construnetwork',t:'Construnetwork',c:'Social media',ce:'Redes sociales',d:'Posts and stories for annual golf events in the Dominican Republic.',de:'Posts e historias para eventos de golf en República Dominicana.',h:'@construnetwork'}
+ {k:'s',i:'wok',t:'123 Wok',c:'Social media',ce:'Redes sociales',d:'Posts and stories for an Asian cuisine restaurant.',de:'Posts e historias para un restaurante de cocina asiática.',h:'@123wok'}
 ];
 /* individual social posts: client id -> number of posts in img/sp/ (thumbs in img/sp/t/) */
-const SP={lisabeth:6,aireserv:6,frunch:6,cafestival:6,raleigh:4,appsedation:1,bowser:5};
+const SP={lisabeth:6,aireserv:6,frunch:6,cafestival:6,raleigh:4,appsedation:1,bowser:5,construnetwork:6,epicurean:5,honestly:6};
 /* client logos in img/logo/ */
-const LG=['lisabeth','aireserv','drpanta','abwa'];
+const LG=['lisabeth','aireserv','drpanta','abwa','epicurean'];
 const ix=(k,i)=>P.findIndex(p=>p.k===k&&p.i===i);
 const V=[
  {v:'witshow',t:'The Wit Show',c:'Animated riddle video',ce:'Video animado de acertijos',d:'Animation and editing for a Spanish-language riddle video.',de:'Animación y edición para un video de acertijos en español.',h:'@thewitshow',l:'1:39'},
