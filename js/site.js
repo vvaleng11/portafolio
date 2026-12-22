@@ -176,11 +176,11 @@ if(reels){
  reels.addEventListener('click',e=>{const r=e.target.closest('.reel');if(r)showV(+r.dataset.v)});
 }
 
-/* ---------- client ticker (home) ---------- */
+/* ---------- services ticker (home) ---------- */
 const tk=$('tk');
-if(tk){const names=[...new Set([...P.map(p=>p.t),...V.map(v=>v.t)])].filter(t=>t!=='Personal brand');
- const row=d=>names.map(t=>`<span${d?' aria-hidden="true"':''}>${t}</span><i aria-hidden="true">v</i>`).join('');
- tk.innerHTML=row(0)+row(1)}
+const drawT=()=>{if(!tk)return;const names=S.map(x=>es?x[1]:x[0]);
+ const row=d=>Array(3).fill(names).flat().map(t=>`<span${d?' aria-hidden="true"':''}>${t}</span><i aria-hidden="true">v</i>`).join('');
+ tk.innerHTML=row(0)+row(1)};
 
 /* ---------- draw everything for the current page ---------- */
 const FEAT=[['b','epicurean'],['w','artico'],['s','fimm'],['b','symposium'],['m','letras'],['s','lisabeth'],['w','cafestival'],['b','latidos'],['s','honestly']].map(([k,i])=>ix(k,i));
@@ -191,7 +191,7 @@ const draw=()=>{
  posts();
  grid('gs','st',by('s').filter(i=>!P[i].ns),'p');
  grid('gm','m',by('m'));
- cats();count();drawS();drawV();
+ cats();count();drawS();drawV();drawT();
 };
 const h1=$('h1');
 const split=()=>{if(h1)h1.innerHTML=[...'Valentina Vélez'].map(c=>c===' '?' ':`<span>${c}</span>`).join('')};
