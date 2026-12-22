@@ -274,7 +274,7 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .xc:nth-child(1){--c:#cdb2ff}.xc:nth-child(2){--c:#b48cff}.xc:nth-child(3){--c:#9b6bff}.xc:nth-child(4){--c:#8150e8}.xc:nth-child(5){--c:#6a3cc9}
 /* sizes and positions measured from the Canva reference: % of the card's width (left, width) and height (top) */
 .xc .blk img{position:absolute;max-width:none;height:auto;transform:scale(.8);filter:drop-shadow(0 18px 22px #0007);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
-.xc:nth-child(1) .blk img{left:-56%;width:155%;top:-31%}
+.xc:nth-child(1) .blk img{left:-49%;width:155%;top:-31%}
 .xc:nth-child(2) .blk img{left:-2%;width:106%;top:-28%}
 .xc:nth-child(3) .blk img{left:9.5%;width:96%;top:-39%}
 .xc:nth-child(4) .blk img{left:18%;width:67%;top:-42%}
