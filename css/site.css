@@ -43,12 +43,12 @@ nav ul a:hover::after{scale:1}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
-.photo{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#7b4dff;rotate:-3deg;transition:rotate .5s}
-.photo:hover{rotate:0deg}
-.photo img{width:100%;height:100%;object-fit:cover}
+.photo{position:relative;isolation:isolate}
+.photo::before{content:"";position:absolute;inset:-6% -4% 4%;z-index:-1;background:radial-gradient(closest-side,#9b6bff66,transparent);pointer-events:none}
+.photo img{width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 74%,transparent 98%);mask-image:linear-gradient(#000 74%,transparent 98%)}
 .about p{font-size:clamp(20px,2.4vw,32px);line-height:1.35;font-weight:300;margin:0}
 .about p b{color:var(--pink);font-weight:500}
-@media(max-width:760px){.about{grid-template-columns:1fr}.photo{max-width:340px}}
+@media(max-width:760px){.about{grid-template-columns:1fr}.photo{max-width:340px;margin-inline:auto;width:100%}}
 
 /* services */
 .svc{background:var(--bg2)}
