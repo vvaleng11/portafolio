@@ -59,11 +59,11 @@ const V=[
 ];
 /* services: name, name ES, text, text ES, tools, page, picture (shown on the "Explore my work" cards) */
 const S=[
- ['Brand identity','Identidad de marca','Logos, palettes, type and guidelines that make a brand recognizable.','Logos, paletas, tipografía y manual para que tu marca se reconozca.',['Illustrator','Photoshop'],'branding.html','img/c/b-camp.jpg'],
- ['Social media','Redes sociales','Posts, carousels, stories and reels that stop the scroll.','Posts, carruseles, historias y reels que frenan el scroll.',['Canva','Illustrator','Photoshop'],'social-media.html','img/c/p-fimm.jpg'],
- ['Web design','Diseño web','Clear, mobile-first websites and clickable prototypes.','Sitios web claros, pensados para el celular, y prototipos.',['WordPress','Figma','XD'],'web.html','img/c/w-artico.jpg'],
- ['Motion media','Motion media','Animated intros, logo reveals and illustrated videos.','Intros animadas, animación de logos y videos ilustrados.',['After Effects','Illustrator'],'motion.html','img/v/smday.jpg'],
- ['Editorial & print','Editorial e impresos','Brochures, catalogs and ads ready for print.','Brochures, catálogos y piezas listas para imprimir.',['InDesign','Illustrator','Photoshop'],'','img/c/b-visualmente.jpg']
+ ['Brand identity','Identidad de marca','Logos, palettes, type and guidelines that make a brand recognizable.','Logos, paletas, tipografía y manual para que tu marca se reconozca.',['Illustrator','Photoshop'],'branding.html','img/x/1-brand.webp'],
+ ['Social media','Redes sociales','Posts, carousels, stories and reels that stop the scroll.','Posts, carruseles, historias y reels que frenan el scroll.',['Canva','Illustrator','Photoshop'],'social-media.html','img/x/2-social.webp'],
+ ['Web design','Diseño web','Clear, mobile-first websites and clickable prototypes.','Sitios web claros, pensados para el celular, y prototipos.',['WordPress','Figma','XD'],'web.html','img/x/3-web.webp'],
+ ['Motion media','Motion media','Animated intros, logo reveals and illustrated videos.','Intros animadas, animación de logos y videos ilustrados.',['After Effects','Illustrator'],'motion.html','img/x/4-motion.webp'],
+ ['Editorial & print','Editorial e impresos','Brochures, catalogs and ads ready for print.','Brochures, catálogos y piezas listas para imprimir.',['InDesign','Illustrator','Photoshop'],'','img/x/5-editorial.webp']
 ];
 const T=[
  ['She is very professional, takes the time to ask, to listen, and to do a great job! I can not be happier with the final result! 100% recommended.','Animation intro creator for YouTube'],
