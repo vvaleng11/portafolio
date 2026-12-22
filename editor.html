@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Editor de mockups · Explore my work</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+body{padding:30px max(4vw,16px) 80px}
+.help{max-width:760px;margin:0 auto 10px;text-align:center;color:var(--soft)}
+.help b{color:var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 0}
+.xw{margin-top:170px}
+.xc .blk{overflow:visible;user-select:none}
+.xc .blk img{cursor:grab;touch-action:none;outline:2px dashed transparent;outline-offset:2px}
+.m .xc .blk img{transform:none!important}
+.xc .blk img:hover,.xc .blk img.on{outline-color:#fff9}
+.xc .blk img.on{cursor:grabbing}
+.ctl{width:100%;margin-top:18px;font-size:12px;color:var(--soft)}
+.ctl input{width:100%;accent-color:var(--pink)}
+.ctl output{display:block;font:700 11px "Space Mono",monospace;color:var(--ink);margin-top:4px}
+#out{display:block;width:min(760px,100%);margin:30px auto 0;min-height:130px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;font:12px/1.5 "Space Mono",monospace}
+#ok{min-height:1.5em;text-align:center;color:var(--pink);margin-top:10px}
+</style>
+</head>
+<body>
+<h1 class="h2 center" style="font-size:clamp(34px,5vw,64px)">Editor de mockups</h1>
+<p class="help"><b>Arrastra</b> cada imagen para moverla y usa la <b>barra</b> debajo de cada tarjeta para cambiar su tamaño. Cuando te guste, toca <b>Copiar valores</b> y pégalos en el chat.</p>
+<div class="bar"><button class="pill mono" id="copy">Copiar valores</button><button class="pill mono" id="reset" style="background:transparent;color:var(--ink);border:1px solid #ffffff55">Volver a como está hoy</button></div>
+<div class="wrap"><div class="xw" id="g"></div></div>
+<textarea id="out" readonly></textarea>
+<p id="ok"></p>
+<script src="js/data.js"></script>
+<script>
+{
+const g=document.getElementById('g'),out=document.getElementById('out'),ok=document.getElementById('ok');
+g.innerHTML=S.map((s,n)=>`<div class="xc"><span class="blk"><img src="${s[6]}" alt="" draggable="false"><b>${n+1}</b></span><h3 class="mono">/${s[1]}</h3><label class="ctl">Tamaño<input type="range" min="30" max="220" step="1"><output></output></label></div>`).join('');
+const cards=[...g.querySelectorAll('.xc')];
+let V=[],START=[];
+/* read how each picture looks on the site today (CSS position + scale) as % of its card */
+const measure=()=>cards.map(c=>{const b=c.querySelector('.blk').getBoundingClientRect(),r=c.querySelector('img').getBoundingClientRect();
+ return{l:(r.left-b.left)/b.width*100,t:(r.top-b.top)/b.height*100,w:r.width/b.width*100}});
+const apply=()=>cards.forEach((c,i)=>{const v=V[i],im=c.querySelector('img');im.style.left=v.l+'%';im.style.top=v.t+'%';im.style.width=v.w+'%';
+ c.querySelector('input').value=Math.round(v.w);c.querySelector('output').textContent=`izq ${v.l.toFixed(1)}% · arriba ${v.t.toFixed(1)}% · ancho ${v.w.toFixed(1)}%`});
+const text=()=>{out.value=V.map((v,i)=>`${i+1} ${S[i][1]}: izq ${v.l.toFixed(1)}%, arriba ${v.t.toFixed(1)}%, ancho ${v.w.toFixed(1)}%`).join('\n')};
+const init=()=>{
+ /* measure with the site's own transform, then switch it off and keep the same look */
+ V=measure();g.classList.add('m');START=V.map(v=>({...v}));apply();text()};
+cards.forEach((c,i)=>{
+ const im=c.querySelector('img'),blk=c.querySelector('.blk');
+ c.querySelector('input').addEventListener('input',e=>{const v=V[i],nw=+e.target.value;
+  /* resize around the picture's centre */
+  const h=im.getBoundingClientRect().height/blk.getBoundingClientRect().height*100,nh=h*nw/v.w;
+  v.l+=(v.w-nw)/2;v.t+=(h-nh)/2;v.w=nw;apply();text()});
+ im.addEventListener('pointerdown',e=>{e.preventDefault();im.setPointerCapture(e.pointerId);im.classList.add('on');
+  const b=blk.getBoundingClientRect(),x0=e.clientX,y0=e.clientY,l0=V[i].l,t0=V[i].t;
+  const mv=ev=>{V[i].l=l0+(ev.clientX-x0)/b.width*100;V[i].t=t0+(ev.clientY-y0)/b.height*100;apply();text()};
+  const up=()=>{im.classList.remove('on');im.removeEventListener('pointermove',mv);im.removeEventListener('pointerup',up)};
+  im.addEventListener('pointermove',mv);im.addEventListener('pointerup',up)});
+});
+document.getElementById('reset').onclick=()=>{V=START.map(v=>({...v}));apply();text();ok.textContent=''};
+document.getElementById('copy').onclick=async()=>{text();try{await navigator.clipboard.writeText(out.value);ok.textContent='¡Copiado! Ahora pégalo en el chat.'}catch(_){out.select();ok.textContent='Selecciona el texto de abajo y cópialo con Ctrl+C.'}};
+Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))).then(init);
+}
+</script>
+</body>
+</html>
