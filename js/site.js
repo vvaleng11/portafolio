@@ -138,7 +138,7 @@ if(gp){
   const f=d.querySelector('.face');f.classList.remove('in');void f.offsetWidth;f.classList.add('in');face(d,+d.dataset.j)};
  const showQ=(j,n)=>{const p=P[j],L=shots(p),q=L[n];
   dlg.classList.remove('vd');const lb=dlg.querySelector('.lb');lb.className='lb';
-  lb.innerHTML=`<img src="${q.f}" alt="${p.t}"><div>${logo(p.i)}<span class="mono note">${es?p.ce:p.c}${L.length>1?` · ${n+1}/${L.length}`:''}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${L.length>1?`<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div>`:''}</div>`;
+  lb.innerHTML=`<img src="${q.f}" alt="${p.t}"><div><span class="mono note">${es?p.ce:p.c}${L.length>1?` · ${n+1}/${L.length}`:''}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${L.length>1?`<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div>`:''}</div>`;
   const step=s=>{const m=(n+s+L.length)%L.length;at2[p.i]=m;const d=gp.querySelector(`.deck[data-j="${j}"]`);if(d)face(d,j);showQ(j,m)};
   if(L.length>1){dlg.querySelector('#lp').onclick=()=>step(-1);dlg.querySelector('#ln').onclick=()=>step(1)}
   if(!dlg.open)dlg.showModal()};
