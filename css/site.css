@@ -221,6 +221,10 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .ar:hover{scale:1.1}
 .deck:hover .ar,.ar:focus-visible{opacity:1}
 @media(hover:none){.ar{opacity:1;width:38px;height:38px}}
+/* brand type filter: a filtered row stays centered */
+.chips.sg{margin:0 auto 44px}
+.decks.few{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),270px));justify-content:center}
+@media(max-width:620px){.decks.few{grid-template-columns:minmax(0,1fr)}}
 /* stories use the same decks, in 9:16 */
 .sts .face img{aspect-ratio:9/16;object-fit:cover}
 .dcap{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:22px 0 0;text-align:center}
