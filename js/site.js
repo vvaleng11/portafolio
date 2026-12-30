@@ -79,6 +79,23 @@ const belt=(id,g,idx,o)=>{const el=$(id);if(!el)return;G[g]=idx;
 const grid=(id,g,idx,pre)=>{const el=$(id);if(!el)return;G[g]=idx;
  el.innerHTML=idx.map(i=>{const p=P[i];return`<button class="tile" data-i="${i}" data-g="${g}"><span class="im">${p.v?`<video src="videos/${p.v}.mp4" poster="img/c/${p.k}-${p.i}.jpg" muted loop autoplay playsinline aria-label="${p.t}"></video>`:img(p,pre)}</span><span class="cap"><b>${p.t}</b><small>${p.h||(es?p.ce:p.c)}</small></span></button>`}).join('')};
 
+/* ---------- projects with their own page (editorial): one photo each, linking to proyecto.html?p=... ---------- */
+const projs=(id,idx)=>{const el=$(id);if(!el)return;
+ el.innerHTML=idx.map(i=>{const p=P[i];return`<a class="tile" href="proyecto.html?p=${p.i}" data-c="${es?'Ver':'View'}"><span class="im">${img(p)}</span><span class="cap"><b>${p.t}</b><small>${es?p.ce:p.c}</small></span></a>`}).join('')};
+const pj=page==='p'?P.findIndex(p=>p.g&&p.i===new URLSearchParams(location.search).get('p')):-1;
+if(page==='p'&&pj<0)location.replace('editorial.html');
+const project=()=>{const el=$('proj');if(!el||pj<0)return;
+ const p=P[pj],c=cat(p.k),list=by(p.k).filter(i=>P[i].g),nx=P[list[(list.indexOf(pj)+1)%list.length]];
+ const row=(k,v)=>v?`<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`:'';
+ const alt=q=>es?q.ae:q.a;
+ document.title=`${p.t} · Valentina Vélez`;
+ const pic=q=>q.v?`<video src="videos/${q.v}.mp4" poster="img/full/${q.i}.jpg" muted loop autoplay playsinline aria-label="${alt(q)}"></video>`:`<img src="img/pj/${q.i}.jpg" alt="${alt(q)}" loading="lazy">`;
+ el.innerHTML=`<header class="pjh" style="--pbg:${p.bg}"><img src="img/pj/${p.i}-1.jpg" alt="${es?p.alte:p.alt}" fetchpriority="high"><div><p>${es?p.ce:p.c}</p><h1>${p.t}</h1></div></header>
+ <section class="pji"><aside><a class="back mono" href="${c.href}">← ${es?'Todos los proyectos':'All projects'}</a>
+  <dl>${row(es?'Cliente':'Client',p.h)}${row(es?'Tipo':'Type',es?p.ce:p.c)}${row(es?'Piezas':'Pieces',es?p.pce:p.pc)}</dl></aside><p>${es?p.de:p.d}</p></section>
+ <section class="pjg">${p.g.map(r=>`<div class="r${r.length}">${r.map(pic).join('')}</div>`).join('')}</section>
+ ${nx!==p?`<a class="pjn" href="proyecto.html?p=${nx.i}" data-c="${es?'Ver':'View'}"><img src="img/pj/${nx.i}-1.jpg" alt="" loading="lazy"><span class="mono">${es?'Próximo proyecto':'Next project'} →</span><b>${nx.t}</b></a>`:''}`};
+
 /* ---------- category tiles ---------- */
 const nOf=k=>k==='m'?V.length+by('m').length:by(k).length;
 const cats=()=>{const el=$('cats');if(!el)return;
@@ -215,7 +232,7 @@ const draw=()=>{
  belt('b1','f',FEAT,0);
  grid('gb','b',by('b'));
  grid('gw','w',by('w'));
- grid('ge','e',by('e'));
+ projs('ge',by('e'));project();
  posts();
  grid('gs','st',by('s').filter(i=>!P[i].ns),'p');
  grid('gm','m',by('m'));
