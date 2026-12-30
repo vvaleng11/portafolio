@@ -54,6 +54,16 @@ const ST=[
  {i:'divergente',n:4,t:'Voces & Territorio',c:'Event stories',ce:'Historias para evento',d:'Speaker and workshop stories for the 5th Divergent Design Symposium. 2025.',de:'Historias de conferencistas y talleres para el 5.º Simposio de Diseño Divergente. 2025.',h:'@disenouniremington'},
  ...['wok','frunch','cafestival'].map(i=>P.find(p=>p.k==='s'&&p.i===i))
 ];
+/* filter on the social media page: [id, English, Spanish, client ids]. A client can be in several groups */
+const SG=[
+ ['food','Food','Gastronomía',['wok','epicurean','frunch','honestly','cafestival']],
+ ['events','Events','Eventos',['cafestival','construnetwork','divergente']],
+ ['products','Products','Productos',['frunch','honestly']],
+ ['marketing','Marketing','Marketing',['fimm','emailand']],
+ ['health','Health','Salud',['drpanta','appsedation']],
+ ['women','Women’s leadership','Liderazgo femenino',['lisabeth','abwa']],
+ ['other','Other brands','Otras marcas',['aireserv','raleigh','bowser']]
+];
 /* client logos in img/logo/ */
 const LG=['lisabeth','aireserv','drpanta','abwa','epicurean'];
 const ix=(k,i)=>P.findIndex(p=>p.k===k&&p.i===i);
