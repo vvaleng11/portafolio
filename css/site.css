@@ -306,10 +306,11 @@ a.tile{text-decoration:none}
 .pjh,.pjn{position:relative;overflow:hidden;margin:0 10px;border-radius:clamp(20px,2vw,28px);isolation:isolate}
 .pjh{margin-top:-70px;height:calc(100svh - 20px);min-height:520px;background:var(--pbg);display:flex;align-items:flex-end}
 .pjh>img,.pjn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 50%;z-index:-2}
-.pjh::after,.pjn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1e1a2000 45%,#1e1a20e6)}
+.pjh::after,.pjn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1e1a2000 35%,#1e1a20a6 68%,#1e1a20f2)}
 .pjh>div{padding:0 clamp(18px,4vw,56px) clamp(28px,4vw,48px)}
 .pjh p{margin:0 0 12px;font-size:clamp(16px,1.3vw,19px);font-weight:500}
 .pjh h1{font-size:clamp(46px,10vw,158px);line-height:.95;overflow-wrap:break-word}
+.pjh h1.long{font-size:clamp(40px,7.4vw,118px)}
 .pji{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(28px,5vw,72px);padding:clamp(56px,7vw,100px) clamp(18px,4vw,56px)}
 .pji .back{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #ffffff44;border-radius:999px;font-size:11px;text-decoration:none;transition:.25s}
 .pji .back:hover{background:var(--pink);border-color:var(--pink);color:#2a1d26}

@@ -90,7 +90,7 @@ const project=()=>{const el=$('proj');if(!el||pj<0)return;
  const alt=q=>es?q.ae:q.a;
  document.title=`${p.t} · Valentina Vélez`;
  const pic=q=>q.v?`<video src="videos/${q.v}.mp4" poster="img/full/${q.i}.jpg" muted loop autoplay playsinline aria-label="${alt(q)}"></video>`:`<img src="img/pj/${q.i}.jpg" alt="${alt(q)}" loading="lazy">`;
- el.innerHTML=`<header class="pjh" style="--pbg:${p.bg}"><img src="img/pj/${p.i}-1.jpg" alt="${es?p.alte:p.alt}" fetchpriority="high"><div><p>${es?p.ce:p.c}</p><h1>${p.t}</h1></div></header>
+ el.innerHTML=`<header class="pjh" style="--pbg:${p.bg}"><img src="img/pj/${p.i}-1.jpg" alt="${es?p.alte:p.alt}" fetchpriority="high"><div><p>${es?p.ce:p.c}</p><h1${p.t.length>14?' class="long"':""}>${p.t}</h1></div></header>
  <section class="pji"><aside><a class="back mono" href="${c.href}">← ${es?'Todos los proyectos':'All projects'}</a>
   <dl>${row(es?'Cliente':'Client',p.h)}${row(es?'Tipo':'Type',es?p.ce:p.c)}${row(es?'Piezas':'Pieces',es?p.pce:p.pc)}</dl></aside><p>${es?p.de:p.d}</p></section>
  <section class="pjg">${p.g.map(r=>`<div class="r${r.length}">${r.map(pic).join('')}</div>`).join('')}</section>
