@@ -165,7 +165,7 @@ dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v){v.pau
 /* ---------- social posts and stories (social media page): one stacked deck per client, arrows flip through its pieces ---------- */
 const logo=i=>LG.includes(i)?`<span class="lg"><img src="img/logo/${i}.png" alt=""></span>`:'';
 /* a client's posts, or its overview image while the single posts are still on the way */
-const shots=p=>SP[p.i]?[...Array(SP[p.i])].map((_,k)=>({t:`img/sp/t/${p.i}-${k+1}.jpg`,f:`img/sp/${p.i}-${k+1}.jpg`})):[{t:`img/c/s-${p.i}.jpg`,f:`img/full/s-${p.i}.jpg`,o:1}];
+const shots=p=>SP[p.i]?SP[p.i].map(n=>({t:`img/sp/t/${p.i}-${n}.jpg`,f:`img/sp/${p.i}-${n}.jpg`})):[{t:`img/c/s-${p.i}.jpg`,f:`img/full/s-${p.i}.jpg`,o:1}];
 const storyShots=x=>!x.n?[{t:`img/c/p-${x.i}.jpg`,f:`img/full/s-${x.i}.jpg`}]:[...Array(x.n)].map((_,k)=>({t:`img/st/t/${x.i}-${k+1}.webp`,f:`img/st/${x.i}-${k+1}.webp`}));
 /* fills box gp with one deck per item of list; shots(item) gives its images. Returns the draw function */
 const decks=(gp,list,shots)=>{if(!gp)return()=>{};
