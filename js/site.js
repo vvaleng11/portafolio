@@ -13,7 +13,7 @@ const ES={
  ex:'Explora mi trabajo',exs:'Cada categoría tiene su propia página con todos los proyectos.',
  vd:'Videos',vds:'Reels, intros y piezas animadas que le dan vida a las marcas.',vall:'Ver todos los videos',
  tt:'Lo que dicen',c1:'¿Tienes una idea?',c2:'hagámosla realidad',c3:'Hablemos',
- loc:'Diseñadora gráfica · Trabajo remoto para todo el mundo',f1:'Escríbeme',fn:'Email, WhatsApp, Behance y LinkedIn son temporales hasta que compartas tus enlaces. © 2026 Valentina Vélez',
+ loc:'Diseñadora gráfica · Trabajo remoto para todo el mundo',f1:'Escríbeme',fn:'© 2026 Valentina Vélez',
  oc:'Otras categorías',
  bs:'marcas que se recuerdan',bd:'Logos, paletas, tipografía y manuales para marcas que se reconocen en todas partes.',
  ss:'contenido que frena el scroll',sd:'Posts, carruseles e historias para marcas en Estados Unidos y Latinoamérica.',tp:'Publicaciones',ts:'Historias',
@@ -49,7 +49,7 @@ document.body.insertAdjacentHTML('beforeend',`<section class="band cta center" i
       <li><a href="#contact">LinkedIn</a></li>
     </ul>
   </div>
-  <p class="note" data-k="fn">Email, WhatsApp, Behance and LinkedIn are placeholders until you share your links. © 2026 Valentina Vélez</p>
+  <p class="note" data-k="fn">© 2026 Valentina Vélez</p>
 </footer>
 <dialog id="dlg" aria-label="Project"><button class="x" aria-label="Close">✕</button><div class="lb"></div></dialog>`);
 
