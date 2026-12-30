@@ -192,8 +192,6 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .phero h1{font-size:clamp(56px,11vw,170px);color:var(--pink)}
 .phero .script{margin-top:-.15em}
 .phero .sub{margin-top:22px}
-.crumb{display:inline-flex;gap:8px;margin-bottom:26px;font-size:11px;color:var(--soft);text-decoration:none}
-.crumb:hover{color:var(--pink)}
 
 /* masonry grid of projects */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--min,340px),100%),1fr));gap:30px 20px;align-items:start;padding:0 max(5vw,16px);max-width:1440px;margin:0 auto}

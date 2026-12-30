@@ -14,7 +14,7 @@ const ES={
  vd:'Videos',vds:'Reels, intros y piezas animadas que le dan vida a las marcas.',vall:'Ver todos los videos',
  tt:'Lo que dicen',c1:'¿Tienes una idea?',c2:'hagámosla realidad',c3:'Hablemos',
  loc:'Diseñadora gráfica · Trabajo remoto para todo el mundo',f1:'Escríbeme',fn:'Email, WhatsApp, Behance y LinkedIn son temporales hasta que compartas tus enlaces. © 2026 Valentina Vélez',
- home:'← Inicio',oc:'Otras categorías',
+ oc:'Otras categorías',
  bs:'marcas que se recuerdan',bd:'Logos, paletas, tipografía y manuales para marcas que se reconocen en todas partes.',
  ss:'contenido que frena el scroll',sd:'Posts, carruseles e historias para marcas en Estados Unidos y Latinoamérica.',tp:'Publicaciones',ts:'Historias',
  eds:'diseño para imprimir',edd:'Libros, revistas, brochures y piezas listas para imprenta.',ws:'sitios que convierten',wd:'Sitios web claros y pensados para el celular, del diseño al desarrollo.',
