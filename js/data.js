@@ -48,9 +48,11 @@ const P=[
 ];
 /* individual social posts: client id -> number of posts in img/sp/ (thumbs in img/sp/t/) */
 const SP={lisabeth:6,aireserv:6,frunch:6,cafestival:6,raleigh:4,appsedation:1,bowser:5,construnetwork:6,epicurean:5,honestly:6};
-/* story sets: n images per set, img/st/<i>-1.webp ... (1080x1920) and small versions in img/st/t/ */
+/* clients with stories: n images each, img/st/<i>-1.webp ... (1080x1920) and small versions in img/st/t/.
+   Without n, the phone mockup shows until the stories arrive; name and text then come from the client's entry in P */
 const ST=[
- {i:'divergente',n:4,t:'Voces & Territorio',c:'Event stories',ce:'Historias para evento',d:'Speaker and workshop stories for the 5th Divergent Design Symposium. 2025.',de:'Historias de conferencistas y talleres para el 5.º Simposio de Diseño Divergente. 2025.',h:'@disenouniremington'}
+ {i:'divergente',n:4,t:'Voces & Territorio',c:'Event stories',ce:'Historias para evento',d:'Speaker and workshop stories for the 5th Divergent Design Symposium. 2025.',de:'Historias de conferencistas y talleres para el 5.º Simposio de Diseño Divergente. 2025.',h:'@disenouniremington'},
+ ...['wok','frunch','cafestival'].map(i=>P.find(p=>p.k==='s'&&p.i===i))
 ];
 /* client logos in img/logo/ */
 const LG=['lisabeth','aireserv','drpanta','abwa','epicurean'];

@@ -80,10 +80,10 @@ const grid=(id,g,idx,pre)=>{const el=$(id);if(!el)return;G[g]=idx;
  el.innerHTML=idx.map(i=>{const p=P[i];return`<button class="tile" data-i="${i}" data-g="${g}"><span class="im">${p.v?`<video src="videos/${p.v}.mp4" poster="img/c/${p.k}-${p.i}.jpg" muted loop autoplay playsinline aria-label="${p.t}"></video>`:img(p,pre)}</span><span class="cap"><b>${p.t}</b><small>${p.h||(es?p.ce:p.c)}</small></span></button>`}).join('')};
 
 /* ---------- category tiles ---------- */
-const nOf=k=>k==='m'?V.length+by('m').length:by(k).length+(k==='s'?ST.length:0);
+const nOf=k=>k==='m'?V.length+by('m').length:by(k).length+(k==='s'?ST.filter(x=>x.k!=='s').length:0);
 const cats=()=>{const el=$('cats');if(!el)return;
  el.innerHTML=C.filter(c=>c.k!==page).map(c=>`<a class="cat" href="${c.href}" data-c="${es?'Ver':'Open'}"><img src="${c.cover}" alt="" loading="lazy"><em class="n mono">${nOf(c.k)}</em><i>↗</i><div><h3>${es?c.es:c.en}</h3><p>${es?c.des:c.den}</p></div></a>`).join('')};
-const count=()=>{const el=$('count');if(!el)return;const n=page==='s'?nOf('s'):by(page).length,ns=ST.reduce((a,x)=>a+x.n,0);
+const count=()=>{const el=$('count');if(!el)return;const n=page==='s'?nOf('s'):by(page).length,ns=ST.reduce((a,x)=>a+(x.n||0),0);
  el.textContent=page==='m'?(es?`${V.length} videos · ${n} piezas de motion graphics`:`${V.length} videos · ${n} motion graphics pieces`)
   :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts · ${ns} historias`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts · ${ns} stories`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyecto${n===1?'':'s'}`:`${n} project${n===1?'':'s'}`)};
 
@@ -151,7 +151,7 @@ dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v){v.pau
 const logo=i=>LG.includes(i)?`<span class="lg"><img src="img/logo/${i}.png" alt=""></span>`:'';
 /* a client's posts, or its overview image while the single posts are still on the way */
 const shots=p=>SP[p.i]?[...Array(SP[p.i])].map((_,k)=>({t:`img/sp/t/${p.i}-${k+1}.jpg`,f:`img/sp/${p.i}-${k+1}.jpg`})):[{t:`img/c/s-${p.i}.jpg`,f:`img/full/s-${p.i}.jpg`,o:1}];
-const storyShots=x=>[...Array(x.n)].map((_,k)=>({t:`img/st/t/${x.i}-${k+1}.webp`,f:`img/st/${x.i}-${k+1}.webp`}));
+const storyShots=x=>!x.n?[{t:`img/c/p-${x.i}.jpg`,f:`img/full/s-${x.i}.jpg`}]:[...Array(x.n)].map((_,k)=>({t:`img/st/t/${x.i}-${k+1}.webp`,f:`img/st/${x.i}-${k+1}.webp`}));
 /* fills box gp with one deck per item of list; shots(item) gives its images. Returns the draw function */
 const decks=(gp,list,shots)=>{if(!gp)return()=>{};
 const at2={};
@@ -221,7 +221,6 @@ const draw=()=>{
  grid('ge','e',by('e'));
  posts();
  stories();
- grid('gs','st',by('s').filter(i=>!P[i].ns),'p');
  grid('gm','m',by('m'));
  cats();count();drawS();drawV();drawT();
 };
