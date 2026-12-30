@@ -200,7 +200,6 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--min,340px),100%),1fr));gap:30px 20px;align-items:start;padding:0 max(5vw,16px);max-width:1440px;margin:0 auto}
 .grid.b{--min:440px}
 .grid.b .tile:first-child{grid-column:1/-1}
-.grid.st{--min:170px}
 /* social posts: one stacked deck per client */
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:clamp(40px,5vw,64px) clamp(28px,3.4vw,52px);align-items:end;padding:10px max(5vw,16px) 0;max-width:1340px;margin:0 auto}
 .deck{--ac:var(--pink);width:100%;max-width:330px;justify-self:center}
@@ -222,6 +221,8 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .ar:hover{scale:1.1}
 .deck:hover .ar,.ar:focus-visible{opacity:1}
 @media(hover:none){.ar{opacity:1;width:38px;height:38px}}
+/* stories use the same decks, in 9:16 */
+.sts .face img{aspect-ratio:9/16;object-fit:cover}
 .dcap{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:22px 0 0;text-align:center}
 .dcap b{font-weight:600;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.02em;color:var(--ink)}
 .dcap .ct{font-size:12px;color:var(--soft)}
@@ -232,12 +233,10 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .grid.mas .tile{margin-bottom:30px}
 .tile{display:block;width:100%;break-inside:avoid;margin:0;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
 .tile .im{display:block;border-radius:20px;overflow:hidden;background:#333}
-.st .tile .im{background:#f1eff0}
 .tile img{width:100%;height:auto;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
 .tile .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 4px 0}
 .tile .cap b{font-weight:600;font-size:clamp(16px,1.4vw,19px);letter-spacing:-.02em}
 .tile .cap small{color:var(--soft);font-size:12px;white-space:nowrap}
-.st .tile .cap{flex-direction:column;gap:0}
 .tile:hover img{scale:1.05}
 .tile:hover .cap b{color:var(--pink)}
 .tabs.mid{margin:0 auto 36px;display:flex;width:max-content}
