@@ -192,7 +192,6 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .phero h1{font-size:clamp(56px,11vw,170px);color:var(--pink)}
 .phero .script{margin-top:-.15em}
 .phero .sub{margin-top:22px}
-.count{margin-top:26px;color:var(--soft);font-size:12px}
 .crumb{display:inline-flex;gap:8px;margin-bottom:26px;font-size:11px;color:var(--soft);text-decoration:none}
 .crumb:hover{color:var(--pink)}
 
