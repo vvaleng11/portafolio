@@ -97,12 +97,12 @@ const project=()=>{const el=$('proj');if(!el||pj<0)return;
  ${nx!==p?`<a class="pjn" href="proyecto.html?p=${nx.i}" data-c="${es?'Ver':'View'}"><img src="img/pj/${nx.i}-1.jpg" alt="" loading="lazy"><span class="mono">${es?'Próximo proyecto':'Next project'} →</span><b>${nx.t}</b></a>`:''}`};
 
 /* ---------- category tiles ---------- */
-const nOf=k=>k==='m'?V.length+by('m').length:by(k).length;
+const nOf=k=>k==='m'?V.length+by('m').length:by(k).length+(k==='s'?ST.filter(x=>x.k!=='s').length:0);
 const cats=()=>{const el=$('cats');if(!el)return;
  el.innerHTML=C.filter(c=>c.k!==page).map(c=>`<a class="cat" href="${c.href}" data-c="${es?'Ver':'Open'}"><img src="${c.cover}" alt="" loading="lazy"><em class="n mono">${nOf(c.k)}</em><i>↗</i><div><h3>${es?c.es:c.en}</h3><p>${es?c.des:c.den}</p></div></a>`).join('')};
-const count=()=>{const el=$('count');if(!el)return;const n=by(page).length;
+const count=()=>{const el=$('count');if(!el)return;const n=page==='s'?nOf('s'):by(page).length,ns=ST.reduce((a,x)=>a+(x.n||0),0);
  el.textContent=page==='m'?(es?`${V.length} videos · ${n} piezas de motion graphics`:`${V.length} videos · ${n} motion graphics pieces`)
-  :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyecto${n===1?'':'s'}`:`${n} project${n===1?'':'s'}`)};
+  :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts · ${ns} historias`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts · ${ns} stories`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyecto${n===1?'':'s'}`:`${n} project${n===1?'':'s'}`)};
 
 /* ---------- services + testimonials (home) ---------- */
 const AB={Illustrator:'Ai',Photoshop:'Ps',InDesign:'Id','After Effects':'Ae',XD:'Xd',Figma:'Fig',Canva:'Cv',WordPress:'WP'};
@@ -164,23 +164,24 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;const b=dlg.querySelector(e.key==='ArrowRight'?'#ln':e.key==='ArrowLeft'?'#lp':null);if(b)b.click()});
 dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}});
 
-/* ---------- social posts (social media page): one stacked deck per client, arrows flip through its posts ---------- */
-const gp=$('gp'),at2={};
+/* ---------- social posts and stories (social media page): one stacked deck per client, arrows flip through its pieces ---------- */
 const logo=i=>LG.includes(i)?`<span class="lg"><img src="img/logo/${i}.png" alt=""></span>`:'';
 /* a client's posts, or its overview image while the single posts are still on the way */
 const shots=p=>SP[p.i]?[...Array(SP[p.i])].map((_,k)=>({t:`img/sp/t/${p.i}-${k+1}.jpg`,f:`img/sp/${p.i}-${k+1}.jpg`})):[{t:`img/c/s-${p.i}.jpg`,f:`img/full/s-${p.i}.jpg`,o:1}];
-const deckJ=by('s').filter(j=>SP[P[j].i]||!P[j].ns);
-const face=(d,j)=>{const p=P[j],L=shots(p),n=at2[p.i]||0,q=L[n];
+const storyShots=x=>!x.n?[{t:`img/c/p-${x.i}.jpg`,f:`img/full/s-${x.i}.jpg`}]:[...Array(x.n)].map((_,k)=>({t:`img/st/t/${x.i}-${k+1}.webp`,f:`img/st/${x.i}-${k+1}.webp`}));
+/* fills box gp with one deck per item of list; shots(item) gives its images. Returns the draw function */
+const decks=(gp,list,shots)=>{if(!gp)return()=>{};
+const at2={};
+const face=(d,j)=>{const p=list[j],L=shots(p),n=at2[p.i]||0,q=L[n];
  d.querySelector('.face img').src=q.t;d.querySelector('.face img').alt=`${p.t} · ${n+1}/${L.length}`;d.querySelector('.ct').textContent=`${n+1} / ${L.length}`;
  const nx=L[(n+1)%L.length];if(L.length>1)new Image().src=nx.t};
-const posts=()=>{if(!gp)return;
- gp.innerHTML=deckJ.map(j=>{const p=P[j],L=shots(p);
+const paint=()=>{
+ gp.innerHTML=list.map((p,j)=>{const L=shots(p);
   return`<div class="deck${L.length>1?'':' one'}${L[0].o?' ov':''}" data-j="${j}"><div class="stack"><button class="face" data-c="${es?'Ver':'View'}" aria-label="${p.t}"><img src="${L[0].t}" alt="" loading="lazy" draggable="false"></button>${L.length>1?`<button class="ar l" aria-label="${es?'Anterior':'Previous'}">←</button><button class="ar r" aria-label="${es?'Siguiente':'Next'}">→</button>`:''}</div><p class="dcap"><b>${p.t}</b><span class="ct mono"></span></p></div>`}).join('');
  gp.querySelectorAll('.deck').forEach(d=>face(d,+d.dataset.j))};
-if(gp){
- const flip=(d,s)=>{const p=P[+d.dataset.j],L=shots(p);at2[p.i]=((at2[p.i]||0)+s+L.length)%L.length;
+ const flip=(d,s)=>{const p=list[+d.dataset.j],L=shots(p);at2[p.i]=((at2[p.i]||0)+s+L.length)%L.length;
   const f=d.querySelector('.face');f.classList.remove('in');void f.offsetWidth;f.classList.add('in');face(d,+d.dataset.j)};
- const showQ=(j,n,d)=>{const p=P[j],L=shots(p),q=L[n];
+ const showQ=(j,n,d)=>{const p=list[j],L=shots(p),q=L[n];
   const nb=s=>(n+s+L.length)%L.length;
   const step=s=>{const m=nb(s);at2[p.i]=m;const k=gp.querySelector(`.deck[data-j="${j}"]`);if(k)face(k,j);showQ(j,m,s)};
   view(`<img src="${q.f}" alt="${p.t}">`,
@@ -188,12 +189,14 @@ if(gp){
    L.length>1&&step,[L[nb(1)].f,L[nb(-1)].f],d)};
  gp.addEventListener('click',e=>{const d=e.target.closest('.deck');if(!d)return;
   if(e.target.closest('.ar'))return flip(d,e.target.closest('.ar').classList.contains('l')?-1:1);
-  if(e.target.closest('.face')){const p=P[+d.dataset.j];showQ(+d.dataset.j,at2[p.i]||0)}});
+  if(e.target.closest('.face')){const p=list[+d.dataset.j];showQ(+d.dataset.j,at2[p.i]||0)}});
  gp.addEventListener('keydown',e=>{const d=e.target.closest('.deck');if(!d||d.classList.contains('one'))return;if(e.key==='ArrowRight')flip(d,1);if(e.key==='ArrowLeft')flip(d,-1)});
  /* swipe on touch screens */
  let sx=null;gp.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
  gp.addEventListener('pointerup',e=>{const d=e.target.closest('.deck');if(sx===null||!d)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40&&!d.classList.contains('one')){flip(d,dx<0?1:-1);e.preventDefault()}});
-}
+return paint};
+const posts=decks($('gp'),by('s').map(j=>P[j]).filter(p=>SP[p.i]||!p.ns),shots);
+const stories=decks($('gst'),ST,storyShots);
 
 /* ---------- reels (home: a few, motion page: all with client filter) ---------- */
 const reels=$('reels'),chips=$('vchips');let vf='';
@@ -234,7 +237,7 @@ const draw=()=>{
  grid('gw','w',by('w'));
  projs('ge',by('e'));project();
  posts();
- grid('gs','st',by('s').filter(i=>!P[i].ns),'p');
+ stories();
  grid('gm','m',by('m'));
  cats();count();drawS();drawV();drawT();
 };
