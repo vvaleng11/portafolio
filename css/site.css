@@ -201,12 +201,6 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .grid.b{--min:440px}
 .grid.b .tile:first-child{grid-column:1/-1}
 .grid.st{--min:170px}
-/* story sets: one row of full stories per client */
-.sset{max-width:1240px;margin:0 auto clamp(48px,6vw,80px);padding:0 max(5vw,16px)}
-.sset .dcap{margin:0 0 22px}
-.srow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
-.srow .im{aspect-ratio:9/16}
-@media(max-width:760px){.srow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* social posts: one stacked deck per client */
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:clamp(40px,5vw,64px) clamp(28px,3.4vw,52px);align-items:end;padding:10px max(5vw,16px) 0;max-width:1340px;margin:0 auto}
 .deck{--ac:var(--pink);width:100%;max-width:330px;justify-self:center}
@@ -228,6 +222,9 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .ar:hover{scale:1.1}
 .deck:hover .ar,.ar:focus-visible{opacity:1}
 @media(hover:none){.ar{opacity:1;width:38px;height:38px}}
+/* stories use the same decks, in 9:16 and centred */
+.decks.sts{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:clamp(48px,6vw,80px)}
+.sts .face img{aspect-ratio:9/16;object-fit:cover}
 .dcap{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:22px 0 0;text-align:center}
 .dcap b{font-weight:600;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.02em;color:var(--ink)}
 .dcap .ct{font-size:12px;color:var(--soft)}

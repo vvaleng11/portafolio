@@ -147,23 +147,24 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;const b=dlg.querySelector(e.key==='ArrowRight'?'#ln':e.key==='ArrowLeft'?'#lp':null);if(b)b.click()});
 dlg.addEventListener('close',()=>{const v=dlg.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}});
 
-/* ---------- social posts (social media page): one stacked deck per client, arrows flip through its posts ---------- */
-const gp=$('gp'),at2={};
+/* ---------- social posts and stories (social media page): one stacked deck per client, arrows flip through its pieces ---------- */
 const logo=i=>LG.includes(i)?`<span class="lg"><img src="img/logo/${i}.png" alt=""></span>`:'';
 /* a client's posts, or its overview image while the single posts are still on the way */
 const shots=p=>SP[p.i]?[...Array(SP[p.i])].map((_,k)=>({t:`img/sp/t/${p.i}-${k+1}.jpg`,f:`img/sp/${p.i}-${k+1}.jpg`})):[{t:`img/c/s-${p.i}.jpg`,f:`img/full/s-${p.i}.jpg`,o:1}];
-const deckJ=by('s').filter(j=>SP[P[j].i]||!P[j].ns);
-const face=(d,j)=>{const p=P[j],L=shots(p),n=at2[p.i]||0,q=L[n];
+const storyShots=x=>[...Array(x.n)].map((_,k)=>({t:`img/st/t/${x.i}-${k+1}.webp`,f:`img/st/${x.i}-${k+1}.webp`}));
+/* fills box gp with one deck per item of list; shots(item) gives its images. Returns the draw function */
+const decks=(gp,list,shots)=>{if(!gp)return()=>{};
+const at2={};
+const face=(d,j)=>{const p=list[j],L=shots(p),n=at2[p.i]||0,q=L[n];
  d.querySelector('.face img').src=q.t;d.querySelector('.face img').alt=`${p.t} · ${n+1}/${L.length}`;d.querySelector('.ct').textContent=`${n+1} / ${L.length}`;
  const nx=L[(n+1)%L.length];if(L.length>1)new Image().src=nx.t};
-const posts=()=>{if(!gp)return;
- gp.innerHTML=deckJ.map(j=>{const p=P[j],L=shots(p);
+const paint=()=>{
+ gp.innerHTML=list.map((p,j)=>{const L=shots(p);
   return`<div class="deck${L.length>1?'':' one'}${L[0].o?' ov':''}" data-j="${j}"><div class="stack"><button class="face" data-c="${es?'Ver':'View'}" aria-label="${p.t}"><img src="${L[0].t}" alt="" loading="lazy" draggable="false"></button>${L.length>1?`<button class="ar l" aria-label="${es?'Anterior':'Previous'}">←</button><button class="ar r" aria-label="${es?'Siguiente':'Next'}">→</button>`:''}</div><p class="dcap"><b>${p.t}</b><span class="ct mono"></span></p></div>`}).join('');
  gp.querySelectorAll('.deck').forEach(d=>face(d,+d.dataset.j))};
-if(gp){
- const flip=(d,s)=>{const p=P[+d.dataset.j],L=shots(p);at2[p.i]=((at2[p.i]||0)+s+L.length)%L.length;
+ const flip=(d,s)=>{const p=list[+d.dataset.j],L=shots(p);at2[p.i]=((at2[p.i]||0)+s+L.length)%L.length;
   const f=d.querySelector('.face');f.classList.remove('in');void f.offsetWidth;f.classList.add('in');face(d,+d.dataset.j)};
- const showQ=(j,n,d)=>{const p=P[j],L=shots(p),q=L[n];
+ const showQ=(j,n,d)=>{const p=list[j],L=shots(p),q=L[n];
   const nb=s=>(n+s+L.length)%L.length;
   const step=s=>{const m=nb(s);at2[p.i]=m;const k=gp.querySelector(`.deck[data-j="${j}"]`);if(k)face(k,j);showQ(j,m,s)};
   view(`<img src="${q.f}" alt="${p.t}">`,
@@ -171,24 +172,14 @@ if(gp){
    L.length>1&&step,[L[nb(1)].f,L[nb(-1)].f],d)};
  gp.addEventListener('click',e=>{const d=e.target.closest('.deck');if(!d)return;
   if(e.target.closest('.ar'))return flip(d,e.target.closest('.ar').classList.contains('l')?-1:1);
-  if(e.target.closest('.face')){const p=P[+d.dataset.j];showQ(+d.dataset.j,at2[p.i]||0)}});
+  if(e.target.closest('.face')){const p=list[+d.dataset.j];showQ(+d.dataset.j,at2[p.i]||0)}});
  gp.addEventListener('keydown',e=>{const d=e.target.closest('.deck');if(!d||d.classList.contains('one'))return;if(e.key==='ArrowRight')flip(d,1);if(e.key==='ArrowLeft')flip(d,-1)});
  /* swipe on touch screens */
  let sx=null;gp.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
  gp.addEventListener('pointerup',e=>{const d=e.target.closest('.deck');if(sx===null||!d)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40&&!d.classList.contains('one')){flip(d,dx<0?1:-1);e.preventDefault()}});
-}
-
-/* ---------- stories (social media page): one row per set, the lightbox steps through the set ---------- */
-const gst=$('gst'),sf=(x,n,t)=>`img/st/${t?'t/':''}${x.i}-${n+1}.webp`;
-const stories=()=>{if(!gst)return;
- gst.innerHTML=ST.map((x,j)=>`<div class="sset"><p class="dcap"><b>${x.t}</b><span class="ct mono">${es?x.ce:x.c}</span></p><div class="srow">${[...Array(x.n)].map((_,n)=>`<button class="tile" data-j="${j}" data-n="${n}"><span class="im"><img src="${sf(x,n,1)}" alt="${x.t} · ${n+1}/${x.n}" width="540" height="960" loading="lazy" draggable="false"></span></button>`).join('')}</div></div>`).join('')};
-if(gst){
- const showT=(j,n,d)=>{const x=ST[j],nb=s=>(n+s+x.n)%x.n;
-  view(`<img src="${sf(x,n)}" alt="${x.t} · ${n+1}/${x.n}">`,
-   `<span class="mono note">${es?x.ce:x.c} · ${n+1}/${x.n}</span><h3>${x.t}</h3><p>${es?x.de:x.d}</p><p><b style="color:var(--ink)">${x.h}</b></p>`,
-   x.n>1&&(s=>showT(j,nb(s),s)),[sf(x,nb(1)),sf(x,nb(-1))],d)};
- gst.addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)showT(+b.dataset.j,+b.dataset.n)});
-}
+return paint};
+const posts=decks($('gp'),by('s').map(j=>P[j]).filter(p=>SP[p.i]||!p.ns),shots);
+const stories=decks($('gst'),ST,storyShots);
 
 /* ---------- reels (home: a few, motion page: all with client filter) ---------- */
 const reels=$('reels'),chips=$('vchips');let vf='';
