@@ -107,14 +107,40 @@ if($('t-posts')){
 }
 
 /* ---------- lightbox ---------- */
-const dlg=$('dlg');let at=0,grp='';
-const show=(i,g)=>{grp=g||grp;const list=G[grp]||P.map((_,j)=>j);const pos=((list.indexOf(i)%list.length)+list.length)%list.length;at=list[pos];const p=P[at];
- dlg.classList.remove('vd');const lb=dlg.querySelector('.lb');lb.className='lb';
- const c=cat(p.k),go=c&&c.k!==page?`<a class="go mono" href="${c.href}">${es?'Ver todo '+c.es:'See all '+c.en} →</a>`:'';
- lb.innerHTML=`${p.v?`<video src="videos/${p.v}.mp4" poster="img/full/${p.k}-${p.i}.jpg" controls autoplay muted loop playsinline aria-label="${p.t}"></video>`:`<img src="img/full/${p.k}-${p.i}.jpg" alt="${p.t}">`}<div><span class="mono note">${es?p.ce:p.c}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${go}<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div></div>`;
- const step=d=>show(list[(pos+d+list.length)%list.length]);
- dlg.querySelector('#lp').onclick=()=>step(-1);dlg.querySelector('#ln').onclick=()=>step(1);
+const dlg=$('dlg');let at=0,grp='',turn=0;
+/* carousel move: the new piece pushes the current one out. d is 1 (next) or -1 (previous).
+   Runs with reduced motion too: Val asked for it, and it only moves on a click. */
+const slide=(ph,html,d)=>{
+ const my=++turn,t=document.createElement('template');t.innerHTML=html;const el=t.content.firstElementChild;
+ const pic=el.poster?Object.assign(new Image(),{src:el.poster}):el;
+ pic.decode().catch(()=>{}).then(()=>{
+  if(my!==turn||!dlg.open||!ph.isConnected)return;
+  if(pic!==el&&pic.naturalWidth)el.style.aspectRatio=`${pic.naturalWidth}/${pic.naturalHeight}`;
+  /* start from wherever the pieces are now, so quick clicks keep flowing */
+  const kids=[...ph.children],xs=kids.map(k=>new DOMMatrix(getComputedStyle(k).transform).m41),h0=ph.offsetHeight;
+  const from=xs[xs.length-1]+d*ph.clientWidth,o={duration:520,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'};
+  ph.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  kids.forEach(k=>{k.classList.add('out');if(k.pause)k.pause()});
+  ph.append(el);const h1=ph.offsetHeight;
+  if(h0!==h1)ph.animate([{height:h0+'px'},{height:h1+'px'}],{...o,fill:'none'});
+  const move=(k,a,b)=>k.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],o);
+  kids.forEach((k,n)=>move(k,xs[n],xs[n]-from));
+  const a=move(el,from,0);a.onfinish=()=>{kids.forEach(k=>k.remove());a.cancel()};
+ })};
+/* fills the lightbox, or slides to the next piece when it is already open (d) */
+const view=(media,info,go,near,d)=>{
+ const lb=dlg.querySelector('.lb'),ph=dlg.open&&d&&lb.querySelector('.ph');
+ if(ph){lb.querySelector('.tx').innerHTML=info;slide(ph,media,d)}
+ else{turn++;dlg.classList.remove('vd');lb.className='lb';
+  lb.innerHTML=`<figure class="ph">${media}</figure><div><article class="tx">${info}</article>${go?`<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div>`:''}</div>`}
+ if(go){dlg.querySelector('#lp').onclick=()=>go(-1);dlg.querySelector('#ln').onclick=()=>go(1);near.forEach(u=>{new Image().src=u})}
  if(!dlg.open)dlg.showModal()};
+const show=(i,g,d)=>{grp=g||grp;const list=G[grp]||P.map((_,j)=>j);const pos=((list.indexOf(i)%list.length)+list.length)%list.length;at=list[pos];const p=P[at];
+ const c=cat(p.k),go=c&&c.k!==page?`<a class="go mono" href="${c.href}">${es?'Ver todo '+c.es:'See all '+c.en} →</a>`:'';
+ const nb=n=>list[(pos+n+list.length)%list.length],full=q=>`img/full/${q.k}-${q.i}.jpg`;
+ view(p.v?`<video src="videos/${p.v}.mp4" poster="${full(p)}" controls autoplay muted loop playsinline aria-label="${p.t}"></video>`:`<img src="${full(p)}" alt="${p.t}">`,
+  `<span class="mono note">${es?p.ce:p.c}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${go}`,
+  n=>show(nb(n),grp,n),[full(P[nb(1)]),full(P[nb(-1)])],d)};
 document.addEventListener('click',e=>{const c=e.target.closest('.card,.tile');if(c&&c.dataset.i)show(+c.dataset.i,c.dataset.g)});
 dlg.querySelector('.x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -137,12 +163,12 @@ const posts=()=>{if(!gp)return;
 if(gp){
  const flip=(d,s)=>{const p=P[+d.dataset.j],L=shots(p);at2[p.i]=((at2[p.i]||0)+s+L.length)%L.length;
   const f=d.querySelector('.face');f.classList.remove('in');void f.offsetWidth;f.classList.add('in');face(d,+d.dataset.j)};
- const showQ=(j,n)=>{const p=P[j],L=shots(p),q=L[n];
-  dlg.classList.remove('vd');const lb=dlg.querySelector('.lb');lb.className='lb';
-  lb.innerHTML=`<img src="${q.f}" alt="${p.t}"><div><span class="mono note">${es?p.ce:p.c}${L.length>1?` · ${n+1}/${L.length}`:''}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${L.length>1?`<div class="nav"><button class="pill mono" id="lp" aria-label="Previous">←</button><button class="pill mono" id="ln" aria-label="Next">→</button></div>`:''}</div>`;
-  const step=s=>{const m=(n+s+L.length)%L.length;at2[p.i]=m;const d=gp.querySelector(`.deck[data-j="${j}"]`);if(d)face(d,j);showQ(j,m)};
-  if(L.length>1){dlg.querySelector('#lp').onclick=()=>step(-1);dlg.querySelector('#ln').onclick=()=>step(1)}
-  if(!dlg.open)dlg.showModal()};
+ const showQ=(j,n,d)=>{const p=P[j],L=shots(p),q=L[n];
+  const nb=s=>(n+s+L.length)%L.length;
+  const step=s=>{const m=nb(s);at2[p.i]=m;const k=gp.querySelector(`.deck[data-j="${j}"]`);if(k)face(k,j);showQ(j,m,s)};
+  view(`<img src="${q.f}" alt="${p.t}">`,
+   `<span class="mono note">${es?p.ce:p.c}${L.length>1?` · ${n+1}/${L.length}`:''}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>`,
+   L.length>1&&step,[L[nb(1)].f,L[nb(-1)].f],d)};
  gp.addEventListener('click',e=>{const d=e.target.closest('.deck');if(!d)return;
   if(e.target.closest('.ar'))return flip(d,e.target.closest('.ar').classList.contains('l')?-1:1);
   if(e.target.closest('.face')){const p=P[+d.dataset.j];showQ(+d.dataset.j,at2[p.i]||0)}});
