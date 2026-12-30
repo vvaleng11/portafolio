@@ -100,9 +100,6 @@ const project=()=>{const el=$('proj');if(!el||pj<0)return;
 const nOf=k=>k==='m'?V.length+by('m').length:by(k).length+(k==='s'?ST.filter(x=>x.k!=='s').length:0);
 const cats=()=>{const el=$('cats');if(!el)return;
  el.innerHTML=C.filter(c=>c.k!==page).map(c=>`<a class="cat" href="${c.href}" data-c="${es?'Ver':'Open'}"><img src="${c.cover}" alt="" loading="lazy"><em class="n mono">${nOf(c.k)}</em><i>↗</i><div><h3>${es?c.es:c.en}</h3><p>${es?c.des:c.den}</p></div></a>`).join('')};
-const count=()=>{const el=$('count');if(!el)return;const n=page==='s'?nOf('s'):by(page).length,ns=ST.reduce((a,x)=>a+(x.n||0),0);
- el.textContent=page==='m'?(es?`${V.length} videos · ${n} piezas de motion graphics`:`${V.length} videos · ${n} motion graphics pieces`)
-  :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts · ${ns} historias`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts · ${ns} stories`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyecto${n===1?'':'s'}`:`${n} project${n===1?'':'s'}`)};
 
 /* ---------- services + testimonials (home) ---------- */
 const AB={Illustrator:'Ai',Photoshop:'Ps',InDesign:'Id','After Effects':'Ae',XD:'Xd',Figma:'Fig',Canva:'Cv',WordPress:'WP'};
@@ -249,7 +246,7 @@ const draw=()=>{
  projs('ge',by('e'));project();
  drawF();
  grid('gm','m',by('m'));
- cats();count();drawS();drawV();drawT();
+ cats();drawS();drawV();drawT();
 };
 const h1=$('h1');
 const split=()=>{if(h1)h1.innerHTML=[...'Valentina Vélez'].map(c=>c===' '?' ':`<span>${c}</span>`).join('')};
