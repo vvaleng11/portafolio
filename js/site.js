@@ -60,6 +60,7 @@ burger.onclick=()=>menu(!nav.classList.contains('open'));
 nav.querySelector('ul').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let es=false;
 const EN={};document.querySelectorAll('[data-k]').forEach(e=>EN[e.dataset.k]=e.innerHTML);
 const ix=(k,i)=>P.findIndex(p=>p.k===k&&p.i===i);
@@ -78,6 +79,23 @@ const belt=(id,g,idx,o)=>{const el=$(id);if(!el)return;G[g]=idx;
 /* ---------- grids (category pages) ---------- */
 const grid=(id,g,idx,pre)=>{const el=$(id);if(!el)return;G[g]=idx;
  el.innerHTML=idx.map(i=>{const p=P[i];return`<button class="tile" data-i="${i}" data-g="${g}"><span class="im">${p.v?`<video src="videos/${p.v}.mp4" poster="img/c/${p.k}-${p.i}.jpg" muted loop autoplay playsinline aria-label="${p.t}"></video>`:img(p,pre)}</span><span class="cap"><b>${p.t}</b><small>${p.h||(es?p.ce:p.c)}</small></span></button>`}).join('')};
+
+/* ---------- laptop (web design page): the chosen site shows on the screen.
+   Each project needs a flat 16:10 capture in img/w/<id>.webp ---------- */
+let pcAt=0;
+const drawPC=()=>{const el=$('pc');if(!el)return;const L=G.w=by('w');
+ el.innerHTML=`<div class="lap"><button class="lid" data-g="w" data-c="${es?'Ver':'View'}">${L.map(i=>`<img src="img/w/${P[i].i}.webp" alt="" width="1280" height="800" draggable="false">`).join('')}</button><div class="base" aria-hidden="true"></div></div>
+ <div class="pcinfo" aria-live="polite"><h2></h2><p></p><small></small></div>
+ <div class="pcs" role="group" aria-label="${es?'Elige un sitio web':'Choose a website'}">${L.map(i=>`<button data-c="${es?'Abrir':'Open'}"><img src="img/w/${P[i].i}.webp" alt="" width="1280" height="800" draggable="false"><span>${P[i].t}</span></button>`).join('')}</div>`;
+ const lid=el.querySelector('.lid'),shots=[...lid.children],bs=[...el.querySelectorAll('.pcs button')],info=el.querySelector('.pcinfo');
+ const pick=n=>{pcAt=n;const p=P[L[n]];
+  shots.forEach((m,j)=>m.classList.toggle('on',j===n));bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===n));
+  lid.dataset.i=L[n];lid.setAttribute('aria-label',(es?'Ver el proyecto ':'View project ')+p.t);
+  info.children[0].textContent=p.t;info.children[1].textContent=es?p.de:p.d;info.children[2].textContent=p.h};
+ bs.forEach((b,n)=>b.onclick=()=>{pick(n);
+  /* on small screens the list sits below the laptop: bring the laptop back into view */
+  if(lid.getBoundingClientRect().top<nav.getBoundingClientRect().bottom)el.scrollIntoView({behavior:still?'auto':'smooth',block:'start'})});
+ pick(pcAt)};
 
 /* ---------- projects with their own page (editorial): one photo each, linking to proyecto.html?p=... ---------- */
 const projs=(id,idx)=>{const el=$(id);if(!el)return;
@@ -156,7 +174,7 @@ const show=(i,g,d)=>{grp=g||grp;const list=G[grp]||P.map((_,j)=>j);const pos=((l
  view(p.v?`<video src="videos/${p.v}.mp4" poster="${full(p)}" controls autoplay muted loop playsinline aria-label="${p.t}"></video>`:`<img src="${full(p)}" alt="${p.t}">`,
   `<span class="mono note">${es?p.ce:p.c}</span><h3>${p.t}</h3><p>${es?p.de:p.d}</p><p><b style="color:var(--ink)">${p.h}</b></p>${go}`,
   n=>show(nb(n),grp,n),[full(P[nb(1)]),full(P[nb(-1)])],d)};
-document.addEventListener('click',e=>{const c=e.target.closest('.card,.tile');if(c&&c.dataset.i)show(+c.dataset.i,c.dataset.g)});
+document.addEventListener('click',e=>{const c=e.target.closest('.card,.tile,.lid');if(c&&c.dataset.i)show(+c.dataset.i,c.dataset.g)});
 dlg.querySelector('.x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;const b=dlg.querySelector(e.key==='ArrowRight'?'#ln':e.key==='ArrowLeft'?'#lp':null);if(b)b.click()});
@@ -242,7 +260,7 @@ const FEAT=[['b','epicurean'],['w','artico'],['s','fimm'],['b','symposium'],['m'
 const draw=()=>{
  belt('b1','f',FEAT,0);
  grid('gb','b',by('b'));
- grid('gw','w',by('w'));
+ drawPC();
  projs('ge',by('e'));project();
  drawF();
  grid('gm','m',by('m'));
@@ -263,7 +281,6 @@ let saved='en';try{saved=localStorage.getItem('vv-lang')||'en'}catch(_){}
 setLang(saved==='es');
 
 /* ---------- cursor + glow ---------- */
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const cur=$('cur'),blob=$('blob');
 if(fine&&!still){
