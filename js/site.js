@@ -80,12 +80,12 @@ const grid=(id,g,idx,pre)=>{const el=$(id);if(!el)return;G[g]=idx;
  el.innerHTML=idx.map(i=>{const p=P[i];return`<button class="tile" data-i="${i}" data-g="${g}"><span class="im">${p.v?`<video src="videos/${p.v}.mp4" poster="img/c/${p.k}-${p.i}.jpg" muted loop autoplay playsinline aria-label="${p.t}"></video>`:img(p,pre)}</span><span class="cap"><b>${p.t}</b><small>${p.h||(es?p.ce:p.c)}</small></span></button>`}).join('')};
 
 /* ---------- category tiles ---------- */
-const nOf=k=>k==='m'?V.length+by('m').length:by(k).length;
+const nOf=k=>k==='m'?V.length+by('m').length:by(k).length+(k==='s'?ST.length:0);
 const cats=()=>{const el=$('cats');if(!el)return;
  el.innerHTML=C.filter(c=>c.k!==page).map(c=>`<a class="cat" href="${c.href}" data-c="${es?'Ver':'Open'}"><img src="${c.cover}" alt="" loading="lazy"><em class="n mono">${nOf(c.k)}</em><i>↗</i><div><h3>${es?c.es:c.en}</h3><p>${es?c.des:c.den}</p></div></a>`).join('')};
-const count=()=>{const el=$('count');if(!el)return;const n=by(page).length;
+const count=()=>{const el=$('count');if(!el)return;const n=page==='s'?nOf('s'):by(page).length,ns=ST.reduce((a,x)=>a+x.n,0);
  el.textContent=page==='m'?(es?`${V.length} videos · ${n} piezas de motion graphics`:`${V.length} videos · ${n} motion graphics pieces`)
-  :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyecto${n===1?'':'s'}`:`${n} project${n===1?'':'s'}`)};
+  :page==='s'?(es?`${n} marcas · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts · ${ns} historias`:`${n} brands · ${Object.values(SP).reduce((a,b)=>a+b,0)} posts · ${ns} stories`):page==='w'?(es?`${n} sitios web`:`${n} websites`):(es?`${n} proyecto${n===1?'':'s'}`:`${n} project${n===1?'':'s'}`)};
 
 /* ---------- services + testimonials (home) ---------- */
 const AB={Illustrator:'Ai',Photoshop:'Ps',InDesign:'Id','After Effects':'Ae',XD:'Xd',Figma:'Fig',Canva:'Cv',WordPress:'WP'};
@@ -178,6 +178,18 @@ if(gp){
  gp.addEventListener('pointerup',e=>{const d=e.target.closest('.deck');if(sx===null||!d)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40&&!d.classList.contains('one')){flip(d,dx<0?1:-1);e.preventDefault()}});
 }
 
+/* ---------- stories (social media page): one row per set, the lightbox steps through the set ---------- */
+const gst=$('gst'),sf=(x,n,t)=>`img/st/${t?'t/':''}${x.i}-${n+1}.webp`;
+const stories=()=>{if(!gst)return;
+ gst.innerHTML=ST.map((x,j)=>`<div class="sset"><p class="dcap"><b>${x.t}</b><span class="ct mono">${es?x.ce:x.c}</span></p><div class="srow">${[...Array(x.n)].map((_,n)=>`<button class="tile" data-j="${j}" data-n="${n}"><span class="im"><img src="${sf(x,n,1)}" alt="${x.t} · ${n+1}/${x.n}" width="540" height="960" loading="lazy" draggable="false"></span></button>`).join('')}</div></div>`).join('')};
+if(gst){
+ const showT=(j,n,d)=>{const x=ST[j],nb=s=>(n+s+x.n)%x.n;
+  view(`<img src="${sf(x,n)}" alt="${x.t} · ${n+1}/${x.n}">`,
+   `<span class="mono note">${es?x.ce:x.c} · ${n+1}/${x.n}</span><h3>${x.t}</h3><p>${es?x.de:x.d}</p><p><b style="color:var(--ink)">${x.h}</b></p>`,
+   x.n>1&&(s=>showT(j,nb(s),s)),[sf(x,nb(1)),sf(x,nb(-1))],d)};
+ gst.addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)showT(+b.dataset.j,+b.dataset.n)});
+}
+
 /* ---------- reels (home: a few, motion page: all with client filter) ---------- */
 const reels=$('reels'),chips=$('vchips');let vf='';
 const VL=home?['witshow','smday','dinner-club','ibc-dontwait'].map(v=>V.findIndex(x=>x.v===v)):V.map((_,i)=>i);
@@ -217,6 +229,7 @@ const draw=()=>{
  grid('gw','w',by('w'));
  grid('ge','e',by('e'));
  posts();
+ stories();
  grid('gs','st',by('s').filter(i=>!P[i].ns),'p');
  grid('gm','m',by('m'));
  cats();count();drawS();drawV();drawT();
