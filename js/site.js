@@ -117,9 +117,10 @@ if(rail){
  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 }
 
+let stab='posts',sf='';/* open tab and brand type filter ('' = all) */
 /* ---------- tabs (social media page) ---------- */
 if($('t-posts')){
- const tab=k=>{['posts','stories'].forEach(x=>{$('t-'+x).setAttribute('aria-pressed',x===k);$('w-'+x).classList.toggle('hidden',x!==k)})};
+ const tab=k=>{['posts','stories'].forEach(x=>{$('t-'+x).setAttribute('aria-pressed',x===k);$('w-'+x).classList.toggle('hidden',x!==k)});stab=k;drawF()};
  $('t-posts').onclick=()=>tab('posts');$('t-stories').onclick=()=>tab('stories');
 }
 
@@ -176,7 +177,8 @@ const face=(d,j)=>{const p=list[j],L=shots(p),n=at2[p.i]||0,q=L[n];
  d.querySelector('.face img').src=q.t;d.querySelector('.face img').alt=`${p.t} · ${n+1}/${L.length}`;d.querySelector('.ct').textContent=`${n+1} / ${L.length}`;
  const nx=L[(n+1)%L.length];if(L.length>1)new Image().src=nx.t};
 const paint=()=>{
- gp.innerHTML=list.map((p,j)=>{const L=shots(p);
+ const on=SG.find(g=>g[0]===sf);gp.classList.toggle('few',!!on);
+ gp.innerHTML=list.map((p,j)=>{if(on&&!on[3].includes(p.i))return'';const L=shots(p);
   return`<div class="deck${L.length>1?'':' one'}${L[0].o?' ov':''}" data-j="${j}"><div class="stack"><button class="face" data-c="${es?'Ver':'View'}" aria-label="${p.t}"><img src="${L[0].t}" alt="" loading="lazy" draggable="false"></button>${L.length>1?`<button class="ar l" aria-label="${es?'Anterior':'Previous'}">←</button><button class="ar r" aria-label="${es?'Siguiente':'Next'}">→</button>`:''}</div><p class="dcap"><b>${p.t}</b><span class="ct mono"></span></p></div>`}).join('');
  gp.querySelectorAll('.deck').forEach(d=>face(d,+d.dataset.j))};
  const flip=(d,s)=>{const p=list[+d.dataset.j],L=shots(p);at2[p.i]=((at2[p.i]||0)+s+L.length)%L.length;
@@ -195,8 +197,17 @@ const paint=()=>{
  let sx=null;gp.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
  gp.addEventListener('pointerup',e=>{const d=e.target.closest('.deck');if(sx===null||!d)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40&&!d.classList.contains('one')){flip(d,dx<0?1:-1);e.preventDefault()}});
 return paint};
-const posts=decks($('gp'),by('s').map(j=>P[j]).filter(p=>SP[p.i]||!p.ns),shots);
+const postL=by('s').map(j=>P[j]).filter(p=>SP[p.i]||!p.ns);
+const posts=decks($('gp'),postL,shots);
 const stories=decks($('gst'),ST,storyShots);
+/* brand type filter: only offers the types that have brands in the open tab */
+const sch=$('schips');
+const drawF=()=>{if(!sch)return;const L=stab==='posts'?postL:ST;
+ const gs=SG.filter(g=>L.some(p=>g[3].includes(p.i)));if(!gs.some(g=>g[0]===sf))sf='';
+ sch.setAttribute('aria-label',es?'Tipo de marca':'Brand type');
+ sch.innerHTML=[['','All','Todas'],...gs].map(g=>`<button data-f="${g[0]}" aria-pressed="${g[0]===sf}">${es?g[2]:g[1]}</button>`).join('');
+ posts();stories()};
+if(sch)sch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sf=b.dataset.f;drawF();sch.querySelector(`[data-f="${sf}"]`).focus({preventScroll:true})});
 
 /* ---------- reels (home: a few, motion page: all with client filter) ---------- */
 const reels=$('reels'),chips=$('vchips');let vf='';
@@ -236,8 +247,7 @@ const draw=()=>{
  grid('gb','b',by('b'));
  grid('gw','w',by('w'));
  projs('ge',by('e'));project();
- posts();
- stories();
+ drawF();
  grid('gm','m',by('m'));
  cats();count();drawS();drawV();drawT();
 };
