@@ -46,7 +46,7 @@ const P=[
  {k:'s',i:'emailand',t:'Emailand',c:'Social media',ce:'Redes sociales',d:'Instagram and LinkedIn content for an email marketing studio.',de:'Contenido de Instagram y LinkedIn para un estudio de email marketing.',h:'@emailand'},
  {k:'s',i:'wok',t:'123 Wok',c:'Social media',ce:'Redes sociales',d:'Posts and stories for an Asian cuisine restaurant.',de:'Posts e historias para un restaurante de cocina asiática.',h:'@123wok'}
 ];
-/* individual social posts: client id -> number of posts in img/sp/ (thumbs in img/sp/t/) */
+/* individual social posts: client id -> number of posts in img/sp/ (always 1080x1350; thumbs 540x675 in img/sp/t/) */
 const SP={lisabeth:6,aireserv:6,frunch:6,cafestival:6,raleigh:4,appsedation:1,bowser:5,construnetwork:6,epicurean:5,honestly:6};
 /* clients with stories: n images each, img/st/<i>-1.webp ... (1080x1920) and small versions in img/st/t/.
    Without n, the phone mockup shows until the stories arrive; name and text then come from the client's entry in P */

@@ -212,7 +212,7 @@ nav.open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .deck:hover .stack::after{rotate:6deg;translate:12px 8px}
 .face{position:relative;z-index:1;display:block;width:100%;padding:7px;border:3px solid var(--ac);border-radius:20px;background:var(--bg2);cursor:pointer;transition:translate .3s}
 .face img{width:100%;height:auto;border-radius:13px}
-.deck.ov .face img{aspect-ratio:4/5;object-fit:cover}
+#gp .face img{aspect-ratio:4/5;object-fit:cover} /* every post is 1080x1350 */
 .deck:hover .face{translate:0 -4px}
 .face.in img{animation:deal .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes deal{from{opacity:0;transform:translateX(14px) rotate(2deg)}}
